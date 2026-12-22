@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mind Mirror self-reflection</title>
+<meta name="claude:search" content="Mind Mirror is an animated cartoon mental state simulator. You pick a feeling such as overthinking, stress or jealousy, drag an intensity slider from 0 to 500 percent, and watch a character and a thought bubble react. It can also run a short level check. Fictional and for reflection only.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--panel:#2a2a2d;--page:#1c1c1f;--text:#f1f0f4;--dim:#b7b5bd;--blue:#d3e3fd;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font-family:Figtree,system-ui,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:540px;background:var(--panel);min-height:100vh;display:flex;flex-direction:column}
+.screen{position:relative;border-radius:34px 34px 0 0;overflow:hidden;background:#f5f4f6;line-height:0}
+#stage{width:100%;height:auto;font-family:Figtree,system-ui,sans-serif;line-height:normal}
+#play{position:absolute;right:3.800%;top:5%;width:44px;height:44px;border-radius:50%;border:0;background:#353438;cursor:pointer}
+#play svg{width:24px;height:24px;fill:#fff;vertical-align:middle}
+button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.3;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:14px 8px;border-bottom:1px solid #3a3a3f}
+.stats span{display:block;font-size:13px;color:var(--dim)}.stats b{display:block;font-weight:500;font-size:17px;font-variant-numeric:tabular-nums}
+.stats em{font-style:normal;font-size:10px;display:block;color:#8f8d96}
+.slide{padding:18px 26px 6px}.slide label{color:var(--dim);font-size:15px}
+.line{display:flex;align-items:center;gap:14px}.line output{width:46px;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:none;--f:0%}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--blue) var(--f),#444349 var(--f))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--blue);margin-top:-9.500px}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:#444349}
+input[type=range]::-moz-range-progress{height:5px;background:var(--blue)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--blue)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:8px 20px 12px;position:relative;scrollbar-width:none}
+.cats button{white-space:nowrap;border:1px solid #4a494f;background:none;border-radius:99px;padding:9px 15px;font-size:14px}
+.cats button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#14213a;font-weight:700}
+.acts{display:flex;gap:10px;padding:4px 20px 8px}.acts button{border-radius:99px;padding:12px 18px;border:1px solid #4a494f;background:none;font-size:14px}
+.acts button:first-child{flex:1;background:#3b3b40;border-color:#3b3b40;font-weight:700}
+.note{font-size:11.500px;color:#9997a0;text-align:center;padding:4px 20px 14px}
+#check,#sheet{padding:14px 20px 20px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--dim)}
+.txt{background:none;border:0;color:var(--blue);padding:8px 4px;font-size:14px}
+.dots{display:flex;gap:4px;margin:8px 0 14px}.dots i{height:4px;flex:1;border-radius:4px;background:#47464d}.dots i.on{background:var(--blue)}
+.q{font-size:18px;font-weight:700;line-height:1.35;outline:none}.dim{color:var(--dim);font-size:13px;margin:6px 0 10px;line-height:1.45}
+.opts{display:grid;gap:7px}.opts button{background:#37363c;border:1px solid #37363c;border-radius:14px;padding:11px;font-size:15px}
+.opts button[aria-pressed=true]{border-color:var(--blue)}
+.big{font-size:28px;font-weight:800;margin-top:8px}
+.tip{background:#37363c;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:14px;line-height:1.45}.tip b,.tip span{display:block}
+.care{font-size:13px;line-height:1.5;border:1px solid #c98b68;border-radius:14px;padding:12px;margin-top:10px}.care a{color:var(--blue)}
+ul{list-style:none;margin:8px 0}li{display:flex;align-items:center;gap:14px;border-bottom:1px solid #3a3a3f;padding:9px 0}li span{flex:1}li small{display:block;color:var(--dim)}
+[hidden]{display:none!important}
+</style></head><body><main>
+<div class="screen"><svg id="stage" viewBox="0 0 532 382" role="img"></svg><button id="play" type="button"></button></div>
+<div class="stats"><div><span>Intensity</span><b id="v-int">0% / 500%</b></div><div><span>Heart rate</span><b id="v-bpm">76 bpm</b><em>fictional</em></div><div><span>Mind state</span><b id="v-mind">Maybe busy</b></div></div>
+<section id="sim"><div class="slide"><label for="range" id="slabel">Overthinking intensity</label><div class="line"><input id="range" type="range" min="0" max="500" value="0"><output id="v-pct">0%</output></div></div>
+<nav class="cats" id="cats" aria-label="Choose a feeling"></nav>
+<div class="acts"><button data-act="start">Check my level</button><button data-act="history">My checks</button></div>
+<p class="note">A fictional simulation for self-reflection. Not a medical diagnosis.</p></section>
+<section id="check" hidden></section><section id="sheet" hidden></section>
+</main>
+<script>
+const F=(name,pattern,tip)=>({name,pattern,tip});
+const CATS=[
+{id:'overthinking',name:'Overthinking',c:['#8b7cff','#3ec6ff'],fx:'thoughts',
+desc:'Replaying, second-guessing and running ahead of events.',
+facets:[
+F('Replaying the past','You revisit conversations and moments long after they end, looking for what went wrong.','When a replay starts, write one line: what happened, what you learned. Then deliberately move to a task that uses your hands.'),
+F('Future simulation','Your mind rehearses many possible outcomes, often the unwelcome ones.','Give each scenario a test: is there an action I can take today? If yes, take the smallest one. If no, park it until a set "thinking time".'),
+F('Decision looping','Choices stay open for a long time as you compare and re-check them.','Set a time limit for small decisions (2 minutes) and choose "good enough". Keep longer deliberation for things that are hard to undo.'),
+F('Mental noise at rest','Thinking gets louder when things get quiet, which cuts into rest.','Before bed, empty your head onto paper for five minutes, then try slow breathing with a longer out-breath than in-breath.')],
+q:[
+[0,'I replay conversations and think about what I should have said.'],
+[1,'I imagine several ways an upcoming event could go badly.'],
+[2,'I struggle to make a simple choice, like what to eat or wear.'],
+[3,'When I lie down, my thoughts speed up instead of settling.'],
+[0,'A small awkward moment stays on my mind for days.'],
+[1,'I read hidden meanings into short or delayed messages.'],
+[2,'After deciding something, I keep reopening the question.'],
+[3,'I can give my full attention to what is in front of me.',1],
+[0,'I can let a mistake go once I have dealt with it.',1],
+[1,'I prepare for problems that are very unlikely to happen.'],
+[2,'I ask several people for opinions before I can commit.'],
+[3,'I notice I have been lost in thought and missed what was happening.']]},
+{id:'obsession',name:'Obsession',c:['#e05cc4','#7a5cff'],fx:'orbit',
+desc:'Fixations that grab attention and are hard to set down.',
+facets:[
+F('Intrusive focus','One person, topic or idea keeps returning even when you want to think about something else.','Instead of pushing the thought away, name it ("there it is again") and return to what you were doing. Fighting it tends to feed it.'),
+F('Checking and repeating','You check, re-read or repeat things to settle a feeling of uncertainty.','Pick one check to do once only. Notice the urge, wait two minutes, and watch it rise and fall before acting.'),
+F('Narrowed life','The focus takes time from sleep, meals, people or other interests.','Protect one block each day for something unrelated to the fixation, and put it in your calendar like an appointment.'),
+F('Difficulty stopping','Once you start on something, pulling away takes real effort.','Use an external stop: a timer in another room, or plan something with another person right afterwards.')],
+q:[
+[0,'One particular thought or topic keeps coming back throughout my day.'],
+[1,'I check the same thing (a profile, a lock, a message) again and again.'],
+[2,'I put off meals or sleep because of something I am fixated on.'],
+[3,'When I start looking into something, I find it very hard to stop.'],
+[0,'Unwanted thoughts interrupt me while I am busy with other things.'],
+[1,'I feel uneasy until things are done in a particular way or order.'],
+[2,'Other hobbies have faded because one thing takes my attention.'],
+[3,'I can set an interest aside easily when something else needs me.',1],
+[0,'I can choose what I think about without much struggle.',1],
+[1,'I re-read what I sent or wrote many times after it is already gone.'],
+[2,'People close to me have mentioned how preoccupied I seem.'],
+[3,'I tell myself "just one more time" and then keep going.']]},
+{id:'stress',name:'Stress',c:['#ff7a59','#ffb347'],fx:'storm',
+desc:'Pressure from demands compared with the room you have.',
+facets:[
+F('Overload','Demands feel larger than the time and energy you have for them.','List everything, then mark each item do, delay, delegate or drop. Only look at the "do" list today.'),
+F('Body tension','Stress is showing up physically, as tightness, headaches or restlessness.','Three times a day, drop your shoulders, unclench your jaw and take five slow breaths. A short walk also helps discharge tension.'),
+F('Irritability','Your patience is thinner than usual and small things land hard.','Before replying when irritated, buy a pause: "Let me get back to you in ten minutes."'),
+F('No recovery','There is little time where you truly switch off.','Schedule one small recovery ritual with a clear start and end, such as a shower, a stretch or music with your phone elsewhere.')],
+q:[
+[0,'I have more to do than I can realistically finish.'],
+[1,'I notice tight shoulders, a clenched jaw or headaches.'],
+[2,'Small interruptions make me snap or want to.'],
+[3,'Even during free time, my responsibilities follow me.'],
+[0,'I feel I am constantly catching up.'],
+[1,'My stomach or appetite reacts when pressure builds.'],
+[2,'I have less patience for people than I normally would.'],
+[3,'I get breaks that leave me feeling refreshed.',1],
+[0,'The demands on me feel manageable.',1],
+[1,'I feel physically restless or unable to sit comfortably.'],
+[2,'Minor problems feel like the last straw.'],
+[3,'I skip rest because it feels like there is no time for it.']]},
+{id:'anxiety',name:'Anxiety',c:['#3ee6c4','#3a8dff'],fx:'jitter',
+desc:'Worry, alertness and the urge to avoid.',
+facets:[
+F('Persistent worry','Worry runs in the background and moves from one subject to another.','Keep a 15-minute "worry window". Outside it, jot the worry down and tell yourself you will meet it then.'),
+F('Body alarm','Your body reacts as if something is urgent, even in ordinary moments.','Try grounding: name 5 things you see, 4 you feel, 3 you hear, 2 you smell, 1 you taste.'),
+F('Avoidance','You step around situations that might stir up discomfort.','Choose one mildly uncomfortable situation and approach it in a small step. Repeat until it shrinks a little.'),
+F('Sense of dread','There is a feeling that something will go wrong without a clear reason.','Write the feared outcome, the evidence for and against it, and what you would do if it happened.')],
+q:[
+[0,'I find it hard to stop worrying once I start.'],
+[1,'My heart races or my breathing changes when nothing urgent is happening.'],
+[2,'I avoid places, calls or tasks because they make me nervous.'],
+[3,'I have a sense that something bad is about to happen.'],
+[0,'My worry jumps from one topic to the next.'],
+[1,'I feel on edge or easily startled.'],
+[2,'I delay things because of how they might turn out.'],
+[3,'I feel reasonably safe and settled during the day.',1],
+[0,'I can face uncertainty without worrying much.',1],
+[1,'I feel shaky, sweaty or tense before ordinary events.'],
+[2,'I rely on someone or something to get through situations that worry me.'],
+[3,'Unexpected news or an unknown number makes me expect the worst.']]},
+{id:'stability',name:'Emotional Stability',c:['#2fd48f','#38bdf8'],fx:'waves',positive:true,
+desc:'How steady you stay as feelings move. Higher is healthier.',
+facets:[
+F('Steady mood','Your mood holds reasonably even across the day.','Track mood morning and evening for a week to see what moves it.'),
+F('Recovery','How quickly you come back after being upset.','Build a personal reset list of three things that reliably help, and keep it somewhere visible.'),
+F('Impulse pause','The gap between feeling something and acting on it.','Practise "stop, breathe, name the feeling, choose". Start with low-stakes moments.'),
+F('Emotional clarity','Knowing what you feel and why.','Once a day, name your feeling with a precise word (disappointed, not just bad) and what it might need.')],
+q:[
+[0,'My mood stays fairly consistent through an ordinary day.'],
+[1,'After an upset, I return to calm within a reasonable time.'],
+[2,'I can pause before reacting when I feel strongly.'],
+[3,'I can tell what I am feeling while I am feeling it.'],
+[0,'My feelings swing sharply for reasons that seem small.',1],
+[1,'One bad moment ruins the rest of my day.',1],
+[2,'I say or do things in the heat of the moment that I later regret.',1],
+[3,'I feel a mix of emotions I cannot untangle.',1],
+[0,'I feel emotionally grounded even when things are busy.'],
+[1,'I can comfort myself when something hurts.'],
+[2,'I can disagree with someone without losing control of my reaction.'],
+[3,'I can explain to someone else what I need when I am upset.']]},
+{id:'loneliness',name:'Loneliness',c:['#6d8bff','#2b3a8f'],fx:'distant',
+desc:'The gap between the connection you have and the one you want.',
+facets:[
+F('Feeling unseen','You may be around people yet feel that they do not really know you.','Share one slightly more honest answer than usual with someone you trust.'),
+F('Missing closeness','You would like deeper or more frequent closeness than you have now.','Send one specific message to someone today: a memory, a thank-you or an invitation.'),
+F('Outsider feeling','In groups, you can feel on the edge of things.','Join something that repeats weekly. Familiar faces turn into connection more easily than one-off events.'),
+F('Withdrawal','You pull back or wait for others to reach out first.','Make the first move once this week, and treat a slow reply as ordinary rather than as rejection.')],
+q:[
+[0,'I feel that no one really knows what is going on with me.'],
+[1,'I wish I had someone to share everyday moments with.'],
+[2,'In a group, I feel like I am watching from outside.'],
+[3,'I wait for others to contact me rather than reaching out.'],
+[0,'There is someone who understands me well.',1],
+[1,'I feel an ache for company, especially at certain times of day.'],
+[2,'I feel I belong somewhere.',1],
+[3,'I turn down invitations even when part of me wants to go.'],
+[0,'My conversations stay on the surface.'],
+[1,'I have people I can call when something matters.',1],
+[2,'I feel left out when I see others spending time together.'],
+[3,'I keep problems to myself so I will not burden anyone.']]},
+{id:'esteem',name:'Self-Esteem',c:['#ffc94d','#ff6fa5'],fx:'glow',positive:true,
+desc:'How you value and speak to yourself. Higher is healthier.',
+facets:[
+F('Self-worth','Your sense that you matter regardless of performance.','Write three things about yourself that are not achievements.'),
+F('Inner voice','The tone you use with yourself after mistakes.','Rewrite a harsh self-comment as you would say it to a good friend.'),
+F('Confidence','Trust that you can handle tasks and learn what you do not know.','Keep a small "done" list. Review it before trying something new.'),
+F('Boundaries','Feeling allowed to have needs, say no and take up space.','Practise one small no or one clear preference this week.')],
+q:[
+[0,'I feel I have value even when I am not achieving anything.'],
+[1,'When I make a mistake, I speak to myself with patience.'],
+[2,'I trust myself to handle new challenges.'],
+[3,'I can say no without feeling I have done something wrong.'],
+[0,'I feel I am not good enough.',1],
+[1,'I call myself harsh names in my head.',1],
+[2,'I hold back ideas because I assume they are not worth hearing.',1],
+[3,'I agree to things I do not want in order to be liked.',1],
+[0,'I can accept a compliment without brushing it off.'],
+[1,'I can see my flaws without letting them define me.'],
+[2,'I can name strengths I rely on.'],
+[3,'I believe my needs matter as much as other people\'s.']]},
+{id:'attachment',name:'Emotional Attachment',c:['#ff5d7a','#a855f7'],fx:'tether',
+desc:'How much your inner weather depends on someone else.',
+facets:[
+F('Reassurance seeking','You look for signs that you are still wanted.','Before asking for reassurance, offer it to yourself first, then ask once and clearly if you still need it.'),
+F('Fear of losing them','Distance or change can feel like the start of losing someone.','Note the story your mind tells, then list two other ordinary explanations.'),
+F('Mood dependence','Your day rises and falls with one person\'s attention.','Plan something each week that feels good and does not involve that person.'),
+F('Self put aside','Your own plans and preferences bend to keep the bond.','Before agreeing, ask: what would I choose if I knew they would stay either way?')],
+q:[
+[0,'I want frequent confirmation that someone close still cares.'],
+[1,'A slower reply than usual makes me fear they are pulling away.'],
+[2,'My mood depends on how one particular person treats me.'],
+[3,'I change my plans so I can be available for someone.'],
+[0,'I feel secure in my close relationships without checking.',1],
+[1,'I worry about being replaced.'],
+[2,'I can enjoy my day when that person is busy.',1],
+[3,'I hide opinions that might create distance between us.'],
+[0,'I test or hint to find out how much someone cares.'],
+[1,'I find it hard to imagine coping if a certain bond changed.'],
+[2,'I think about what they are doing when we are apart.'],
+[3,'I keep up my own friendships and interests alongside my closest bond.',1]]},
+{id:'motivation',name:'Motivation',c:['#ff9f1c','#ff4d6d'],fx:'sparks',positive:true,
+desc:'Your drive to begin, continue and care. Higher is healthier.',
+facets:[
+F('Initiation','How easily you get started.','Shrink the first step until it takes two minutes. Starting is the goal.'),
+F('Persistence','Whether you keep going when it gets dull or hard.','Work in short rounds with visible progress, and mark each round done.'),
+F('Meaning','Feeling that what you do connects to something you care about.','Finish this sentence for one task: "This matters to me because…"'),
+F('Reward and interest','Enjoyment and curiosity in the things you do.','Plan one activity purely for curiosity, with no outcome required.')],
+q:[
+[0,'I can begin tasks without a long struggle.'],
+[1,'I keep going when something becomes difficult.'],
+[2,'What I spend my days on feels worthwhile.'],
+[3,'I look forward to things.'],
+[0,'I put off things until the pressure is unbearable.',1],
+[1,'I abandon plans soon after starting them.',1],
+[2,'I wonder what the point of my efforts is.',1],
+[3,'Things I used to enjoy feel flat.',1],
+[0,'I take the first step on ideas that interest me.'],
+[1,'I finish what matters even without anyone checking.'],
+[2,'I have goals that feel like my own.'],
+[3,'I feel curious about learning or trying something new.']]},
+{id:'fatigue',name:'Mental Fatigue',c:['#9aa4ff','#5b6b8c'],fx:'fatigue',
+desc:'How drained your attention and thinking feel.',
+facets:[
+F('Focus fade','Holding attention takes more effort than usual.','Work in 25-minute blocks with one task visible and notifications off.'),
+F('Low battery','Tiredness lingers even after rest.','Protect a consistent wake time and a wind-down hour. If tiredness persists for weeks, mention it to a health professional.'),
+F('Screen and input overload','Information, noise and requests feel like too much to take in.','Take one daily stretch with no input: no scrolling, audio or messages.'),
+F('Emotional numbness','You feel flat or detached because there is little left to give.','Do something sensory and gentle, such as time outdoors, warm water or cooking.')],
+q:[
+[0,'I read the same line several times before it sinks in.'],
+[1,'I wake up feeling like I have not rested.'],
+[2,'Messages and notifications feel overwhelming.'],
+[3,'I feel numb or detached from things around me.'],
+[0,'I forget what I was about to do.'],
+[1,'My energy runs out well before the day ends.'],
+[2,'I scroll without taking anything in because I cannot do more.'],
+[3,'I have little emotional energy left for people.'],
+[0,'My thinking feels sharp and clear.',1],
+[1,'I have enough energy for what I want to do.',1],
+[2,'Making one more decision feels like too much.'],
+[3,'I go through my routine on autopilot.']]},
+{id:'perfectionism',name:'Perfectionism',c:['#5eead4','#a3e635'],fx:'checks',
+desc:'High standards that can turn into pressure.',
+facets:[
+F('All-or-nothing standards','Anything short of excellent can feel like failure.','Define "done" before you start, and stop when you reach it.'),
+F('Fear of mistakes','Errors feel costly, so you guard against them heavily.','Make one tiny, harmless imperfection on purpose and notice what happens.'),
+F('Delay and polishing','Work is held back or endlessly refined.','Share a draft earlier than feels comfortable and ask one specific question about it.'),
+F('Approval pressure','Performance feels tied to how others see you.','List who you believe is judging, and what they have actually said.')],
+q:[
+[0,'If something is not excellent, it feels like a failure to me.'],
+[1,'A minor error bothers me for a long time.'],
+[2,'I keep refining work long after it is good enough.'],
+[3,'I feel people will think less of me if I underperform.'],
+[0,'I move the goal higher as soon as I reach it.'],
+[1,'I avoid trying things I might not be good at.'],
+[2,'I delay starting because the conditions are not right.'],
+[3,'I feel comfortable showing unfinished work.',1],
+[0,'I can be satisfied with "good enough".',1],
+[1,'I check my work repeatedly for fear of missing something.'],
+[2,'I find it hard to hand tasks to others.'],
+[3,'Criticism feels like a judgement of who I am.']]},
+{id:'comparison',name:'Social Comparison',c:['#38bdf8','#f472b6'],fx:'frames',
+desc:'Measuring your life against other people\'s.',
+facets:[
+F('Upward measuring','You often measure yourself against people who seem ahead.','Compare with your own past self: what can you do now that you could not a year ago?'),
+F('Feed effect','Social media tends to shift how you feel about your life.','Mute accounts that leave you feeling smaller for two weeks and notice the difference.'),
+F('Timeline pressure','You feel behind a schedule for life milestones.','Write which milestones you actually want, and which you absorbed from elsewhere.'),
+F('Envy and shrinking','Others\' good news can feel like evidence against you.','Treat envy as information about a wish, then pick one small step toward it.')],
+q:[
+[0,'I rank myself against people around me.'],
+[1,'I feel worse about my life after scrolling social media.'],
+[2,'I feel behind where someone my age should be.'],
+[3,'Someone else\'s success makes me feel smaller.'],
+[0,'I notice who is smarter, richer or more attractive than me.'],
+[1,'I edit or delete posts based on how others might respond.'],
+[2,'News of others\' milestones makes me anxious about my own.'],
+[3,'I can be happy for others without measuring myself.',1],
+[0,'I judge my progress by my own values.',1],
+[1,'I check how others reacted to what I shared.'],
+[2,'I rush decisions to keep pace with others.'],
+[3,'I downplay my achievements because others have done more.']]}];
+/* stages = mind state at 0 / 100 / 240 / 400. lines = caption at 0,90,135,225,300,365,455 */
+const S=(id,name,c,o)=>({id,name,c,...o});
+const SCEN=[
+S('overthinking','Overthinking','#8f2f3a',{who:'girl',fx:'fire',badges:['heart','!'],
+ stages:['Maybe busy',"Don't lose her",'She hates me','Total meltdown'],
+ lines:[['maybe she\'s just busy','delivered 4m ago'],['she\'s probably asleep or driving','checking phone every 10s'],['i don\'t wanna lose her','re-reading last 12 texts'],['did i say something weird??','active 2m ago · no reply'],['she\'s losing interest in me','stomach dropping fast'],['she found someone better!!','HEART POUNDING OUT OF CHEST'],['IT\'S OVER I\'M GONNA DIE ALONE','500% CRITICAL BRAIN MELTDOWN']]}),
+S('obsession','Obsession','#7b2f7e',{who:'girl',fx:'spiral',badges:['heart','eye'],
+ stages:['Just curious','One more look','Cannot stop','Full fixation'],
+ lines:[['she posted a new photo','seen once'],['wait, who liked that?','checking again'],['just one more scroll','47 minutes gone'],['i need to know where she is','zoomed in on the background'],['she is all i can think about','skipped dinner'],['I CHECKED 212 TIMES TODAY','SLEEP? NEVER HEARD OF IT'],['MY BRAIN HAS ONE TAB AND IT IS HER','500% OBSESSION LOCK']]}),
+S('stress','Stress','#a34a1f',{who:'boss',fx:'storm',badges:['clock','!'],hands:'head',
+ stages:['Busy day','Under pressure','Drowning','System crash'],
+ lines:[['quick one when you\'re free?','1 new message'],['can you take this on too?','3 deadlines'],['we need it by today','lunch at your desk'],['where is that report??','shoulders like stone'],['everything is urgent','14 unread · all red'],['I CAN\'T DO IT ALL!!','JAW LOCKED, HEAD POUNDING'],['EVERYTHING IS ON FIRE','500% OVERLOAD']]}),
+S('anxiety','Anxiety','#1f6f78',{who:'phone',fx:'jitter',badges:['?','!'],hands:'bite',
+ stages:['A bit uneasy','What if','Spiralling','Full panic'],
+ lines:[['unknown number calling','probably nothing'],['why would anyone call?','palms getting warm'],['what if it\'s bad news?','not picking up'],['did i forget something big?','heart skipping'],['something is definitely wrong','can\'t sit still'],['I CAN\'T BREATHE RIGHT!!','EVERY SOUND IS AN ALARM'],['EVERYTHING WILL GO WRONG','500% ALARM MODE']]}),
+S('jealousy','Jealousy','#3f6b2a',{who:'rival',fx:'fire',green:1,badges:['heart','eye'],hands:'fist',
+ stages:['No big deal','Who is that?','Burning up','Green meltdown'],
+ lines:[['she\'s with a friend, cool','saw one story'],['he seems... really friendly','watched it twice'],['why is she laughing like that?','searching his name'],['she never laughs like that with me','on his profile from 2021'],['he is taller, isn\'t he','comparing everything'],['THEY\'RE DEFINITELY A THING!!','TYPING AND DELETING'],['SHE\'S MARRYING HIM I KNOW IT','500% GREEN FLAMES']]}),
+S('attachment','Attachment','#a12d5c',{who:'leaving',fx:'thread',badges:['heart','heart'],hands:'reach',
+ stages:['Missing her','Please stay','Clinging','Heart overload'],
+ lines:[['see you tomorrow :)','feeling warm'],['miss you already','it has been 11 minutes'],['are we still okay?','need to hear it'],['please don\'t go yet','plans cancelled for her'],['my whole day depends on you','mood follows her replies'],['DON\'T LEAVE ME!!','HOLDING ON WITH BOTH HANDS'],['WHO AM I WITHOUT YOU','500% ATTACHMENT OVERLOAD']]}),
+S('loneliness','Loneliness','#35498c',{who:'friends',fx:'rain',badges:['msg','?'],
+ stages:['Quiet evening','Left out','Invisible','All alone'],
+ lines:[['a night to myself, nice','phone is quiet'],['wonder what everyone\'s doing','opened the group chat'],['they went without me?','saw the photos'],['nobody asked how i am','typed "hey", deleted it'],['would anyone notice i\'m quiet?','the room feels big'],['I DON\'T FIT ANYWHERE','SURROUNDED AND STILL ALONE'],['IT FEELS LIKE NOBODY SEES ME','500% LONELY · TEXT ONE PERSON']]}),
+S('selfdoubt','Self-Doubt','#6a4a8f',{who:'mirror',fx:'marks',badges:['?','x'],hands:'fist',
+ stages:['Just checking','Not sure','Not enough','Inner critic loud'],
+ lines:[['i think that went okay','one small doubt'],['was my answer dumb?','replaying it'],['others would do it better','hand stays down'],['they\'re going to find out','feeling like a fraud'],['why did they even pick me','compliment bounced off'],['I\'M NOT GOOD ENOUGH!!','THE CRITIC HAS THE MIC'],['EVERY FLAW ON FULL VOLUME','500% SELF-DOUBT · NOT A FACT']]}),
+S('burnout','Burnout','#4d5272',{who:'laptop',fx:'smoke',badges:['z','!'],hands:'head',
+ stages:['A bit tired','Running low','Running on empty','Burned out'],
+ lines:[['one more task then rest','battery 80%'],['why is this taking so long','third coffee'],['read that line five times','words not landing'],['i have nothing left','weekend did not help'],['i don\'t even care anymore','staring at the screen'],['BRAIN IS NOT RESPONDING!!','BATTERY 1%'],['SHUTTING DOWN NOW','500% BURNOUT']]}),
+S('motivation','Motivation Loss','#7a6248',{who:'list',fx:'fog',badges:['z','?'],
+ stages:['Slow start','Putting it off','Stuck','Fully frozen'],
+ lines:[['i\'ll start in a minute','list: 3 things'],['after one more video','it is already noon'],['what\'s even the point','plan abandoned'],['i can\'t make myself move','same position, 2 hours'],['nothing sounds fun','everything feels grey'],['I CAN\'T START ANYTHING!!','THE LIST KEEPS GROWING'],['TOTAL STANDSTILL','500% STUCK · TRY 2 MINUTES']]}),
+S('moodswings','Mood Swings','#b0436e',{who:'weather',fx:'spiral',badges:['heart','x'],
+ stages:['Mostly steady','Wobbly','Rollercoaster','Emotional storm'],
+ lines:[['today is fine actually','humming along'],['ugh, that tone','mood dipped'],['okay wait, now i\'m happy','five minutes later'],['now i wanna cry??','no idea why'],['don\'t talk to me. don\'t leave.','both at once'],['I FEEL EVERYTHING!!','LAUGHING AND CRYING'],['WEATHER REPORT: ALL OF IT','500% MOOD STORM']]}),
+S('anger','Anger','#a3271f',{who:'jerk',fx:'fire',badges:['!','x'],hands:'fist',
+ stages:['Slightly annoyed','Irritated','Fuming','Eruption'],
+ lines:[['he took the last one, fine','mild eye twitch'],['did he just interrupt me?','counting to ten'],['he does this every time','jaw tight'],['say that again. i dare you','drafting a long reply'],['i am NOT calm','face getting hot'],['THAT IS IT!!','STEAM FROM BOTH EARS'],['VOLCANO MODE ACTIVATED','500% STEP AWAY AND BREATHE']]})];
+/* level-check sources: [bank id, invert] */
+const BANK={overthinking:['overthinking'],obsession:['obsession'],stress:['stress'],anxiety:['anxiety'],jealousy:['jealousy'],attachment:['attachment'],loneliness:['loneliness'],selfdoubt:['esteem',1],burnout:['fatigue'],motivation:['motivation',1],moodswings:['stability',1],anger:['anger']};
+const EXTRA=[{id:'jealousy',name:'Jealousy',facets:[['Comparing with a rival','Picture what you actually know, and separate it from what you imagine.'],['Checking up','Skip one look at their profile today and notice the urge fade.'],['Fear of being replaced','Say the fear plainly to someone you trust, without accusing anyone.'],['Sharp reactions','Wait twenty minutes before replying when jealousy spikes.']].map(f=>({name:f[0],tip:f[1]})),
+q:[[0,'I compare myself with people who get close to someone I care about.'],[1,'I look through social media to see who they spend time with.'],[2,'I worry someone else could take my place.'],[3,'I get cold or sharp when they mention certain people.'],[0,'I feel threatened by qualities I think others have and I lack.'],[1,'I ask questions mainly to check where they have been.'],[2,'I feel secure when they enjoy time with others.',1],[3,'I can talk about jealous feelings calmly.',1],[1,'I notice who likes or comments on their posts.'],[2,'I imagine them preferring someone else.']]},
+{id:'anger',name:'Anger',facets:[['Quick trigger','Learn your first body signal and step away when it shows.'],['Staying heated','Move your body for ten minutes to burn off the charge.'],['Outbursts','Write the message, do not send it, reread it tomorrow.'],['Held grudges','Name what you needed in that moment and ask for it directly.']].map(f=>({name:f[0],tip:f[1]})),
+q:[[0,'Small annoyances make me angry quickly.'],[1,'I stay worked up long after the moment has passed.'],[2,'I raise my voice or slam things when frustrated.'],[3,'I replay old wrongs and feel angry again.'],[0,'I feel heat or tension rise before I can think.'],[1,'I can cool down without much trouble.',1],[2,'I say hurtful things that I later regret.'],[3,'I can let go of minor offences.',1],[0,'I feel people are deliberately testing me.'],[2,'I can express anger without attacking anyone.',1]]}];
+const W=532,H=382;
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+const ramp=(stops,x)=>{for(let i=1;i<stops.length;i++)if(x<=stops[i][0]){const[a,ca]=stops[i-1],[b,cb]=stops[i];return mix(ca,cb,(x-a)/(b-a))}return stops[stops.length-1][1]};
+const BG=[[0,'#f5f4f6'],[110,'#edf2f5'],[220,'#e7f2ea'],[340,'#f2f1e1'],[420,'#f1e2d8'],[500,'#ebc7c5']];
+const stageIx=x=>x<100?0:x<240?1:x<400?2:3;
+const lineIx=x=>x<90?0:x<135?1:x<225?2:x<300?3:x<365?4:x<455?5:6;
+const faceIx=x=>x<60?0:x<135?1:x<190?2:x<295?3:x<362?4:5;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const rnd=i=>{const v=Math.sin(i*127.1+31.7)*43758.5453;return v-Math.floor(v)};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const heart=(x,y,s,fill,extra='')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 9C-4 6-11 1-11-4a5.800 5.800 0 0111-2.500A5.800 5.800 0 0111-4C11 1 4 6 0 9z" fill="${fill}" ${extra}/>`;
+function glyph(type,x,y,r,col){
+  let g='';const s=r/13;
+  if(type==='heart')g=heart(x,y+.5,s*.82,col);
+  else if(type==='clock')g=`<g fill="none" stroke="${col}" stroke-width="2"><circle cx="${x}" cy="${y}" r="${r*.6}"/><path d="M${x} ${y-r*.38}V${y}l${r*.3} ${r*.18}"/></g>`;
+  else if(type==='eye')g=`<path d="M${x-r*.65} ${y}q${r*.65} ${-r*.65} ${r*1.3} 0q${-r*.65} ${r*.65} ${-r*1.3} 0z" fill="none" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r*.2}" fill="${col}"/>`;
+  else if(type==='msg')g=`<path d="M${x-r*.6} ${y-r*.4}h${r*1.2}v${r*.75}h${-r*.8}l${-r*.4} ${r*.3}z" fill="${col}"/>`;
+  else g=`<text x="${x}" y="${y+r*.42}" text-anchor="middle" font-size="${r*1.3}" font-weight="800" fill="${col}">${type==='x'?'×':type}</text>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${col}" stroke-opacity=".7" stroke-width="1.600"/>${g}`;
+}
+/* simple front-facing person used inside the thought bubble */
+function head(cx,cy,s,o={}){
+  const hair=o.hair||'#201c22',shirt=o.shirt||'#2a2830',m=o.mouth||'frown';
+  const mouth={frown:'M-9 27q9-6 18 0',smile:'M-10 23q10 11 20 0',flat:'M-8 25h16',smirk:'M-9 26q12 4 19-7'}[m];
+  const brows=o.angry?'M-22-12l15 7M22-12L7-5':'M-21-9q7-5 14-1M7-10q7-4 14 1';
+  return `<g transform="translate(${cx} ${cy}) scale(${s})">
+  ${o.long?`<path d="M-48 62C-58 8-54-56 0-58s58 66 48 120z" fill="${hair}"/>`:''}
+  <path d="M-42 66q4-24 30-27h24q26 3 30 27z" fill="${shirt}"/><rect x="-9" y="28" width="18" height="18" rx="6" fill="#f3cbb2"/>
+  <ellipse cx="0" cy="0" rx="33" ry="40" fill="#fbdcc4"/>
+  ${o.long?`<path d="M-36 12C-44-34-24-48 0-48S44-34 36 12C32-6 30-18 24-28 14-20 6-30 2-40-6-22-22-20-30-22-33-10-34 0-36 12z" fill="${hair}"/>`:`<path d="M-35-4C-40-44-12-52 6-48s34 12 29 44C30-22 24-24 18-30 4-18-18-20-30-22z" fill="${hair}"/>`}
+  <path d="${brows}" stroke="${hair}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g fill="#201c22"><ellipse cx="-13" cy="2" rx="4.500" ry="5"/><ellipse cx="13" cy="2" rx="4.500" ry="5"/></g><g fill="#fff"><circle cx="-11.500" cy="0" r="1.500"/><circle cx="14.500" cy="0" r="1.500"/></g>
+  ${o.glasses?'<g fill="none" stroke="#3a3a44" stroke-width="2"><rect x="-24" y="-7" width="21" height="18" rx="5"/><rect x="3" y="-7" width="21" height="18" rx="5"/><path d="M-3 0h6"/></g>':''}
+  <path d="M0 6l-3 10h4" stroke="#d9a58c" stroke-width="2" fill="none"/><g fill="#f4a3a3" opacity=".6"><ellipse cx="-21" cy="15" rx="7" ry="4"/><ellipse cx="21" cy="15" rx="7" ry="4"/></g>
+  <path d="${mouth}" stroke="#8f3b42" stroke-width="3" fill="none" stroke-linecap="round"/>
+  ${o.tie?'<path d="M-4 44h8l3 18-7 6-7-6z" fill="#8f2f3a"/><path d="M-14 40l14 8 14-8" stroke="#fff" stroke-width="4" fill="none"/>':''}</g>`;
+}
+function subject(sc,x,t){
+  const k=x/500,w=sc.who,cx=353,cy=137;
+  if(w==='girl')return head(cx,cy,1,{long:1});
+  if(w==='boss')return head(cx,cy,1+k*.14,{hair:'#6d6a72',glasses:1,tie:1,shirt:'#3c4358',angry:x>150,mouth:x>150?'frown':'flat'});
+  if(w==='jerk')return head(cx,cy,1,{hair:'#a0522d',shirt:'#43616b',mouth:'smirk',angry:x>300});
+  if(w==='rival')return head(cx-42,cy+6,.78,{long:1,mouth:'smile'})+head(cx+42,cy+2,.8+k*.18,{hair:'#8a5a2b',shirt:'#3d6a8a',mouth:'smile'})+heart(cx,cy-35-Math.sin(t*3)*3,.8+k,'#c0616b');
+  if(w==='leaving')return `<g opacity="${1-k*.55}">${head(cx+k*42,cy,1-k*.3,{long:1,mouth:x>240?'flat':'smile'})}</g>`+(x>150?`<path d="M${cx-65} ${cy+10}h28m-24 16h20" stroke="#c9a9b4" stroke-width="3" stroke-linecap="round"/>`:'');
+  if(w==='friends')return [[-60,{long:1,hair:'#5b3a29',mouth:'smile',shirt:'#c0616b'}],[0,{hair:'#201c22',mouth:'smile',shirt:'#4a6fa5'}],[60,{long:1,hair:'#2d2a35',mouth:'smile',shirt:'#5f8a5f'}]].map(([dx,o],i)=>head(cx+dx*(1+k*.15),cy+6+Math.sin(t*2+i)*2-k*14,.58-k*.18,o)).join('');
+  if(w==='mirror')return `<ellipse cx="${cx}" cy="${cy}" rx="62" ry="68" fill="#dfe8f2" stroke="#b59b6a" stroke-width="7"/>${head(cx,cy+2,.82+k*.12,{shirt:'#2c2f3a',mouth:x>100?'frown':'flat',angry:x>240})}${x>240?`<path d="M${cx-30} ${cy-58}l18 28-10 14 22 30" stroke="#8a93a8" stroke-width="2" fill="none"/>`:''}`;
+  if(w==='phone'){const r=Math.sin(t*(8+k*14))*(3+k*9);return `<g transform="rotate(${r} ${cx} ${cy})"><rect x="${cx-35}" y="${cy-60}" width="70" height="122" rx="14" fill="#2a2830"/><rect x="${cx-29}" y="${cy-50}" width="58" height="100" rx="6" fill="${mix('#e6eef6','#f6c9c4',k)}"/><text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="40" font-weight="800" fill="#3a3a44">?</text><text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="10" fill="#3a3a44">unknown</text><circle cx="${cx-14}" cy="${cy+33}" r="9" fill="#c0504d"/><circle cx="${cx+14}" cy="${cy+33}" r="9" fill="#55a36b"/></g>`}
+  if(w==='laptop'||w==='list'){const n=2+Math.floor(k*7);
+    const pile=Array.from({length:n},(_,i)=>`<rect x="${cx+(w==='list'?-42:26)+rnd(i)*8}" y="${cy+46-i*11}" width="${w==='list'?84:48}" height="9" rx="2" fill="${i%2?'#e7d7b5':'#fff'}" stroke="#8a7f6a"/>`).join('');
+    if(w==='list')return pile+`<text x="${cx}" y="${cy-44}" text-anchor="middle" font-size="17" font-weight="800" fill="#3a3a44">TO DO: ${Math.round(3+k*44)}</text>`;
+    return `<rect x="${cx-72}" y="${cy-42}" width="92" height="64" rx="7" fill="#2a2830"/><rect x="${cx-66}" y="${cy-36}" width="80" height="52" fill="${mix('#dceaf7','#e8b9b4',k)}"/><path d="M${cx-84} ${cy+30}h116l-8-8h-100z" fill="#55535e"/><text x="${cx-26}" y="${cy-5}" text-anchor="middle" font-size="15" font-weight="800" fill="#3a3a44">${Math.round(1+k*98)}+</text>${pile}`}
+  const bad=x>100;return `<circle cx="${cx-28}" cy="${cy-18}" r="28" fill="#ffc94d"/>${[0,1,2,3,4,5,6,7].map(i=>`<path transform="rotate(${i*45+t*20} ${cx-28} ${cy-18})" d="M${cx-28} ${cy-52}v-9" stroke="#ffc94d" stroke-width="4" stroke-linecap="round"/>`).join('')}${bad?`<g transform="translate(${Math.sin(t*2)*8} 0)"><path d="M${cx-30} ${cy+30}a20 20 0 015-39 32 32 0 0158-3 22 22 0 015 42z" fill="${mix('#c9cfdd','#6b6478',k)}"/>${x>240?`<path d="M${cx+6} ${cy+26}l-10 20h9l-7 18 22-26h-10l7-12z" fill="#ffc94d"/>`:''}</g>`:''}`;
+}
+/* effects above the main character's head */
+function headFx(sc,x,t){
+  if(x<130)return '';
+  const p=clamp((x-130)/370),cx=136,top=188,c=sc.c;let o='';
+  if(sc.fx==='fire'){
+    const cols=sc.green?['#3f6b2a','#7fa650','#c5d46b']:['#8f3b3b','#c77458','#f0c76a'];
+    o+=`<path d="M62 ${top}h150" stroke="#b5623f" stroke-width="3"/>`;
+    [[-54,.55,1],[-34,.85,0],[-12,1,1],[14,.95,0],[38,.8,1],[56,.55,0],[-22,.6,2],[24,.55,2]].forEach(([dx,hs,ci],i)=>{const h=p*135*hs*(1+.14*Math.sin(t*9+i*2.1));o+=`<path d="M${cx+dx-18} ${top}L${cx+dx+Math.sin(t*6+i)*5} ${top-h}L${cx+dx+18} ${top}z" fill="${cols[ci]}" opacity=".88"/>`});
+  } else if(sc.fx==='storm'||sc.fx==='rain'||sc.fx==='smoke'||sc.fx==='fog'){
+    const col={storm:mix('#8d8a9c','#4a3b4d',p),rain:'#7e8cb3',smoke:'#77747d',fog:'#a8a39b'}[sc.fx],s=.5+p*.7;
+    const puffs=[[-36,0,21],[-10,-14,29],[22,-7,25],[44,4,16],[6,4,24]];
+    o+=`<g transform="translate(${cx+Math.sin(t*1.5)*5} ${150-p*20}) scale(${s})" fill="${col}" opacity=".92">${puffs.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}"/>`).join('')}</g>`;
+    if(sc.fx==='rain'||(sc.fx==='storm'&&p>.3))for(let i=0;i<Math.round(p*16);i++){const y=165+((t*90+rnd(i)*90)%90);o+=`<path d="M${80+rnd(i+5)*115} ${y}l-3 9" stroke="#6b83c4" stroke-width="2.500" stroke-linecap="round"/>`}
+    if(sc.fx==='storm'&&p>.45&&Math.sin(t*4)>.2)o+=`<path d="M172 150l-13 28h11l-9 25 27-34h-12l9-19z" fill="#f2b53a"/>`;
+    if(sc.fx==='smoke')for(let i=0;i<5;i++){const q=(t*.5+i/5)%1;o+=`<circle cx="${cx-40+i*20}" cy="${160-q*90}" r="${5+q*15*p}" fill="#8b8890" opacity="${(1-q)*.6}"/>`}
+  } else if(sc.fx==='spiral'){
+    for(let j=0;j<(p>.5?3:2);j++){let d='';for(let i=0;i<70;i++){const a=i*.32+t*(2+p*5)*(j%2?-1:1),r=i*(.3+p*.55);d+=(i?'L':'M')+(cx+(j-1)*30*p+Math.cos(a)*r).toFixed(1)+' '+(145-p*25+j*8+Math.sin(a)*r*.6).toFixed(1)}o+=`<path d="${d}" fill="none" stroke="${j%2?'#d98aa0':c}" stroke-width="3" opacity=".75"/>`}
+  } else if(sc.fx==='jitter'){
+    for(let j=0;j<2+Math.round(p*4);j++){let d='';for(let i=0;i<11;i++)d+=(i?'L':'M')+(70+i*13+rnd(i+j*20+Math.floor(t*9))*9)+' '+(172-j*17+(i%2?-9:9)*(.4+p));o+=`<path d="${d}" fill="none" stroke="${j%2?'#c77458':c}" stroke-width="2.500" opacity=".8"/>`}
+  } else if(sc.fx==='thread'){
+    o+=`<path d="M160 320C250 ${330-p*80} ${190+Math.sin(t*3)*20} 230 318 200" fill="none" stroke="#c0506e" stroke-width="${2+p*4}"/>`;
+    for(let i=0;i<Math.round(p*9);i++)o+=heart(75+rnd(i)*125,175-((t*30+rnd(i+3)*100)%100),.6+rnd(i+1)*.8,i%2?'#c0506e':'#e79ab0');
+  } else {
+    for(let i=0;i<3+Math.round(p*9);i++)o+=`<text x="${65+rnd(i)*145}" y="${180-rnd(i+9)*p*100+Math.sin(t*3+i)*5}" font-size="${16+rnd(i+2)*22*p+6}" font-weight="800" fill="${i%2?c:'#c77458'}" transform="rotate(${(rnd(i+4)-.5)*40} ${65+rnd(i)*145} 150)">${i%3?'?':'×'}</text>`;
+  }
+  return o;
+}
+function hero(sc,x,t){
+  const f=faceIx(x),k=x/500;
+  const shirt=ramp([[0,'#2b2a31'],[190,'#2b2a31'],[280,'#6d2b30'],[420,'#4a2428'],[500,'#2f1c20']],x);
+  const skin=ramp([[0,'#fbdcc4'],[350,'#f8d3bd'],[500,sc.id==='anger'?'#ee9c86':'#f2c3b2']],x);
+  const beat=1+Math.max(0,Math.sin(t*(76+x*.364)/60*Math.PI*2))**6*(.12+k*.25);
+  const low=sc.fx==='rain'||sc.fx==='fog'||sc.fx==='smoke', tilt=low?k*9:Math.sin(t*2)*k*3, drop=low?k*13:0;
+  const eyeY=262;let eyes='';
+  if(f>=5)eyes=[123,151].map(e=>`<circle cx="${e}" cy="${eyeY}" r="10" fill="#fff" stroke="#3a2026" stroke-width="1.500"/><path d="M${e-5} ${eyeY-5}l10 10m0-10l-10 10" stroke="#3a2026" stroke-width="3" stroke-linecap="round"/>`).join('');
+  else if(f>=3)eyes=[123,151].map((e,i)=>`<circle cx="${e}" cy="${eyeY}" r="${10.500}" fill="#fff" stroke="#3a2026" stroke-width="2"/><circle cx="${e+(i?-1:1)+rnd(Math.floor(t*7)+i)*3-1.500}" cy="${eyeY}" r="${4}" fill="#201c22"/>`).join('');
+  else if(Math.sin(t*1.7)>.985)eyes=`<path d="M118 ${eyeY}h10m18 0h10" stroke="#201c22" stroke-width="3" stroke-linecap="round"/>`;
+  else eyes=[123,151].map(e=>`<circle cx="${e}" cy="${eyeY}" r="4.600" fill="#201c22"/><circle cx="${e+1.500}" cy="${eyeY-1.500}" r="1.400" fill="#fff"/>`).join('');
+  const angry=sc.id==='anger'&&x>100;
+  const brows=angry?'M113 243l20 9M161 243l-20 9':['M115 249q8-4 16-1M143 248q8-3 16 1','M115 250l16-4M143 246l16 4','M115 251l16-7M143 244l16 7','M113 247l18-9M143 238l18 9','M113 247l18-10M143 237l18 10','M113 246l19-9M142 237l19 9'][f];
+  const mouth=f===0?`<path d="M126 290q11 10 22 0"/>`:f===1?`<path d="M128 293q9-3 18 0"/>`:f===2?`<path d="M126 296q11-9 22 0"/>`:f<5?`<path d="M123 295q6-8 11-1t11 0 9-2"/>`:`<ellipse cx="137" cy="296" rx="${11+Math.sin(t*14)*1.500}" ry="${9+Math.sin(t*11)*2}" fill="#4a1d25"/>`;
+  let tears='';if(f>=4)for(const e of[118,156]){tears+=`<path d="M${e} 272q${e<137?-7:7} 18 ${e<137?-3:3} 36" stroke="#8cc8ec" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="${e+(e<137?-5:5)}" cy="${275+(t*60+e)%38}" r="4" fill="#6fb6e6"/>`}
+  const ear=x<200?9:9+clamp((x-200)/120)*6;
+  let hands='';const hnd=(hx,hy,sx)=>`<path d="M${sx} 362Q${(sx+hx)/2+(sx<137?-30:30)} ${(362+hy)/2+20} ${hx} ${hy}" stroke="${shirt}" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="12" fill="${skin}" stroke="#d9a58c"/>`;
+  if(sc.hands&&x>170){const j=Math.sin(t*12)*k*3;
+    if(sc.hands==='head')hands=hnd(92+j,252,96)+hnd(182-j,252,178);
+    if(sc.hands==='bite')hands=hnd(130+j,310,96);
+    if(sc.hands==='fist')hands=hnd(78+j,318-k*30,96)+hnd(196-j,318-k*30,178);
+    if(sc.hands==='reach')hands=hnd(214+k*14+j,292-k*40,178);}
+  return `<g transform="translate(0 ${drop}) rotate(${tilt} 137 330)">
+  <path d="M74 382C76 340 94 325 122 320h30c28 5 46 20 48 62z" fill="${shirt}"/>
+  <rect x="126" y="300" width="22" height="26" fill="#efc4aa"/><path d="M121 319q16 17 32 0" stroke="#fff" stroke-width="4" fill="none"/>
+  <circle cx="98" cy="268" r="${ear}" fill="${skin}" stroke="#e2ae94"/><circle cx="176" cy="268" r="${ear}" fill="${skin}" stroke="#e2ae94"/>
+  <path d="M98 250c0-32 16-44 39-44s39 12 39 44c0 40-16 63-39 63s-39-23-39-63z" fill="${skin}"/>
+  <path d="M96 258C88 214 108 196 134 198c10-7 26-3 30 3 16 6 19 26 14 57-4-14-6-24-10-28-18 6-34 2-44-8-6 10-14 12-20 14-3 6-6 14-8 22z" fill="#201c22"/>
+  <path d="${brows}" stroke="#201c22" stroke-width="4" fill="none" stroke-linecap="round"/>${eyes}
+  <path d="M137 265l-4 14h5" stroke="#d99f86" stroke-width="2" fill="none"/>
+  <g fill="#ef9595" opacity="${.5+k*.3}"><ellipse cx="111" cy="281" rx="9" ry="6"/><ellipse cx="163" cy="281" rx="9" ry="6"/></g>
+  <g stroke="#8f3b42" stroke-width="3.500" fill="none" stroke-linecap="round">${mouth}</g>${tears}
+  <circle cx="156" cy="341" r="${16*beat+k*8}" fill="#c0505c" opacity=".22"/>${heart(156,341,1.45*beat,'#a83a46','stroke="#fff" stroke-width="1.200"')}
+  ${hands}</g>`;
+}
+function wrap(s){if(s.length<=34)return[s];const w=s.split(' ');let a='';while(w.length&&(a+' '+w[0]).length<=s.length/2+4)a+=(a?' ':'')+w.shift();return[a,w.join(' ')]}
+function draw(sc,x,t,motion){
+  const k=x/500,c=sc.c,i=lineIx(x),[q,sub]=sc.lines[i];
+  const shake=motion&&x>280?(x-280)/220*3.4:0, sx=Math.sin(t*47)*shake, sy=Math.cos(t*61)*shake*.7;
+  let o=`<rect width="${W}" height="${H}" fill="${ramp(BG,x)}"/>`;
+  if(x>250){const a=clamp((x-250)/250);o+=`<g stroke="${c}" opacity="${a*.34}">`;for(let j=0;j<28;j++){const g=j/28*6.283+t*.06;o+=`<path d="M${137+Math.cos(g)*120} ${255+Math.sin(g)*120}l${Math.cos(g)*520} ${Math.sin(g)*520}" stroke-width="${1+(j%3)*a}"/>`}o+='</g>'}
+  const rings=2+Math.floor(k*3);for(let j=0;j<rings;j++){const r=62+j*27+((t*(10+k*40))%27);o+=`<circle cx="137" cy="238" r="${r}" fill="none" stroke="${c}" stroke-opacity="${(.13+k*.12)*(1-j/(rings+1))}" stroke-width="1.500"/>`}
+  if(x>400)o+=`<circle cx="137" cy="248" r="${90+Math.sin(t*8)*6}" fill="${c}" opacity=".13"/>`;
+  /* thought bubble */
+  const by=Math.sin(t*1.6)*3;
+  const puffs=[[353,140,88],[292,143,50],[420,142,48],[315,90,46],[385,84,50],[320,188,44],[392,186,46]];
+  o+=`<g transform="translate(${sx*.4} ${by+sy*.4})"><g fill="#d8b8bf">${puffs.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]+1.800}"/>`).join('')}</g><g fill="#fff">${puffs.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}"/>`).join('')}</g><ellipse cx="353" cy="140" rx="110" ry="88" fill="url(#pink)"/>
+  <clipPath id="cl"><rect x="262" y="52" width="182" height="150"/></clipPath><g clip-path="url(#cl)">${subject(sc,x,t)}</g>
+  <circle cx="230" cy="166" r="11" fill="#fff" stroke="#d8b8bf" stroke-width="1.500"/><circle cx="214" cy="177" r="6" fill="#fff" stroke="#d8b8bf" stroke-width="1.500"/>`;
+  const hc=x>=240&&x<400?'#9a93d8':'#a8485a';
+  if(sc.who==='girl'||sc.who==='leaving')o+=[[423,88,.85],[437,93,.7],[446,90,.6]].map(h=>heart(h[0],h[1]+Math.sin(t*3+h[0])*2,h[2],hc)).join('')+(x>=455?'<path d="M424 80l-3 8 5 4-3 9" stroke="#fff" stroke-width="2" fill="none"/>':'');
+  o+='</g>';
+  o+=`<g transform="translate(${sx} ${sy})">${headFx(sc,x,t)}${hero(sc,x,t)}</g>`;
+  /* badges */
+  const slots=[[86,190],[202,198],[137,226],[105,173],[184,170],[74,222],[215,235],[96,205],[176,208],[62,190],[207,178]];
+  const n=2+Math.floor(clamp((x-40)/360)*9);
+  for(let j=0;j<n;j++){const [bx,byy]=slots[j],sp=1.5+k*6;o+=glyph(sc.badges[(j===2)?1:j%2],bx+Math.sin(t*sp+j*2)*(2+k*5),byy+Math.cos(t*sp*.8+j)*(3+k*5),j<3?13+k*2:9+k*2,c)}
+  if(x>330)for(let j=0;j<Math.round((x-330)/170*5);j++){const px=[30,500,495,40,262][j],py=[120,285,345,305,45][j],r=13+Math.sin(t*7+j)*2;o+=`<path d="M${px} ${py-r}l${r} ${r*1.75}h${-2*r}z" fill="#f2b53a" stroke="#7a3b20" stroke-width="2" stroke-linejoin="round"/><text x="${px}" y="${py+r*.5}" text-anchor="middle" font-size="${r}" font-weight="800" fill="#4a2410">!</text>`}
+  /* heartbeat line */
+  let d='';const per=78-k*42,amp=9+k*17,off=(t*(45+k*110))%per;
+  for(let bx=46-off;bx<242+per;bx+=per)d+=`L${bx} 352l${per*.08} -3 ${per*.07} 9 ${per*.09} ${-6-amp} ${per*.1} ${amp*1.4} ${per*.08} ${-amp*.4}`;
+  o+=`<clipPath id="ec"><rect x="46" y="300" width="196" height="82"/></clipPath><path clip-path="url(#ec)" d="M${46-per} 352${d}" fill="none" stroke="#8f2f3a" stroke-width="2.500" stroke-linejoin="round"/>`;
+  /* caption card */
+  const dark=x>=300,warm=x>=135&&!dark,lines=wrap(q),big=x>=455;
+  const cw=Math.min(300,Math.max(236,Math.max(...lines.map(l=>l.length))*(big?8.4:7.9)+34)),ch=lines.length>1?70:50,cl=Math.min(W-cw-12,351-cw/2),ct=192;
+  o+=`<g transform="translate(${sx*.6} ${sy*.6})"><rect x="${cl}" y="${ct}" width="${cw}" height="${ch}" rx="12" fill="${dark?mix('#000000',c,.62):warm?'#fdf6ee':'#fff'}" stroke="${dark?c:warm?'#c98b68':'#cfcbd2'}" stroke-width="2"/>
+  ${lines.map((l,j)=>`<text x="${cl+cw/2}" y="${ct+21+j*18}" text-anchor="middle" font-size="${big?13.5:14.5}" font-weight="700" fill="${dark?'#fff':'#1f1d24'}">${j===0?'“':''}${esc(l)}${j===lines.length-1?'”':''}</text>`).join('')}
+  <text x="${cl+cw/2}" y="${ct+ch-11}" text-anchor="middle" font-size="11" fill="${dark?'#f3dede':warm?'#8d5638':'#6d6975'}">${esc(sub)}</text></g>`;
+  /* status pill */
+  const label=`${Math.round(x)}% · ${sc.stages[stageIx(x)]}`,pc=x>=100&&x<240?'#b97455':c,pw=42+label.length*8.1;
+  o+=`<rect x="20" y="20" width="${pw}" height="36" rx="18" fill="#fff" stroke="${pc}" stroke-width="2"/><circle cx="38" cy="38" r="6" fill="${pc}"/><text x="51" y="43.500" font-size="15" font-weight="700" fill="#1f1d24">${esc(label)}</text>`;
+  return `<defs><radialGradient id="pink"><stop offset=".3" stop-color="#f6dfe4"/><stop offset="1" stop-color="#f6dfe4" stop-opacity="0"/></radialGradient></defs>${o}`;
+}
+const $=s=>document.querySelector(s);
+const svg=$('#stage'),range=$('#range');
+const BANKS=Object.fromEntries([...CATS.map(c=>[c.id,{name:c.name,facets:c.facets,q:c.q}]),...EXTRA.map(c=>[c.id,c])]);
+const BY=Object.fromEntries(SCEN.map(s=>[s.id,s]));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KEY='mindmirror-history-v1';let mem=[];
+const load=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(a))return a}catch(e){}return mem};
+const save=a=>{mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+mem=load();
+let sc=SCEN[0],x=0,t=0,playing=!still,sweep=!still,quiz=null,hold=0,last=0,acc=1;
+function paint(){
+  svg.innerHTML=draw(sc,x,t,playing&&!still);
+  svg.setAttribute('aria-label',`${sc.name} at ${Math.round(x)} percent: ${sc.stages[stageIx(x)]}. Caption: ${sc.lines[lineIx(x)][0]}`);
+  const v=Math.round(x);$('#v-int').textContent=v+'% / 500%';$('#v-bpm').textContent=Math.round(76+x*.364+(playing?Math.sin(t*2)*1.2:0))+' bpm';
+  $('#v-mind').textContent=sc.stages[stageIx(x)];$('#v-pct').textContent=v+'%';range.value=v;range.style.setProperty('--f',v/5+'%');
+}
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  if(playing&&!document.hidden){t+=dt;acc+=dt;
+    if(sweep){if(x>=500){hold+=dt;if(hold>5){x=0;hold=0}}else x=Math.min(500,x+dt*27)}
+    if(acc>1/30){acc=0;paint()}}
+  requestAnimationFrame(frame);
+}
+function setPlay(p){playing=p;$('#play').innerHTML=p?'<svg viewBox="0 0 24 24"><path d="M8 6h3v12H8zM13 6h3v12h-3z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';$('#play').setAttribute('aria-label',p?'Pause simulation':'Play simulation')}
+function pickCat(id,restart){
+  sc=BY[id]||SCEN[0];quiz=null;
+  if(restart){x=0;hold=0;sweep=!still;if(!still)setPlay(true)}
+  $('#slabel').textContent=sc.name+' intensity';
+  document.querySelectorAll('[data-cat]').forEach(b=>{const on=b.dataset.cat===sc.id;b.setAttribute('aria-pressed',on);if(on)b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.clientWidth/2+b.clientWidth/2,behavior:still?'auto':'smooth'})});
+  showSim();paint();
+}
+const show=id=>['sim','check','sheet'].forEach(p=>$('#'+p).hidden=p!==id);
+const showSim=()=>show('sim');
+/* ---------- level check ---------- */
+const OPTS=['Never','Rarely','Sometimes','Often','Almost always'];
+function calc(){
+  const [bid,inv]=BANK[quiz.cat],b=BANKS[bid];const sum=[0,0,0,0],n=[0,0,0,0];
+  b.q.forEach((q,i)=>{const a=quiz.ans[i];if(a==null)return;let v=q[2]?4-a:a;if(inv)v=4-v;sum[q[0]]+=v;n[q[0]]++});
+  const tot=sum.reduce((a,c)=>a+c,0),cnt=n.reduce((a,c)=>a+c,0);
+  return {pct:cnt?Math.round(tot/cnt/4*100):0,f:sum.map((s,i)=>n[i]?s/n[i]/4:0),b,inv};
+}
+function renderQuiz(){
+  const b=BANKS[BANK[quiz.cat][0]],q=b.q[quiz.i];show('check');sweep=false;
+  $('#check').innerHTML=`<div class="between"><button class="txt" data-act="close">Close</button><span>${sc.name} check · ${quiz.i+1} of ${b.q.length}</span><button class="txt" data-act="back" ${quiz.i?'':'disabled'}>Back</button></div>
+  <div class="dots">${b.q.map((_,i)=>`<i class="${quiz.ans[i]!=null?'on':''}"></i>`).join('')}</div>
+  <p class="q" tabindex="-1">${q[1]}</p><p class="dim">Over the past two weeks</p><div class="opts">${OPTS.map((o,v)=>`<button data-ans="${v}" aria-pressed="${quiz.ans[quiz.i]===v}">${o}</button>`).join('')}</div>`;
+}
+function answer(v){
+  quiz.ans[quiz.i]=v;const b=BANKS[BANK[quiz.cat][0]];x=calc().pct*5;paint();
+  if(quiz.i<b.q.length-1){quiz.i++;renderQuiz();$('.q').focus({preventScroll:true});return}
+  const r={id:Date.now().toString(36),cat:sc.id,scale:'sim',t:Date.now(),pct:calc().pct,ans:quiz.ans};
+  save([...load(),r]);showResult(r);quiz=null;
+}
+function showResult(r){
+  const keep=quiz;quiz={cat:r.cat,ans:r.ans};const {f,b,inv}=calc();quiz=keep;show('check');
+  const order=f.map((v,i)=>[v,i]).sort((a,c)=>c[0]-a[0]).slice(0,2),lvl=['Low','Mild','Moderate','High','Very High'][Math.min(4,Math.max(0,Math.ceil(r.pct/20)-1))];
+  $('#check').innerHTML=`<div class="between"><span>Your ${sc.name} estimate</span><button class="txt" data-act="close">Done</button></div>
+  <p class="big">${lvl} · ${r.pct}%</p><p class="dim">Shown above as ${r.pct*5}% on the simulator's 500% scale. A non-clinical estimate, not a diagnosis.</p>
+  ${order.map(([v,i])=>{const fc=b.facets[i];return `<div class="tip"><b>${inv?'Area to support':'Pattern'}: ${fc.name}</b><span>${fc.tip}</span></div>`}).join('')}
+  ${r.pct>60?'<p class="care">A high estimate is a good reason to talk with someone you trust or a mental health professional. If you feel unsafe, contact emergency services now. In Indonesia call 119 ext. 8 (Healing119). Elsewhere see <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>':''}`;
+}
+function showSheet(){
+  show('sheet');
+  const names=id=>BY[id]?BY[id].name:(BANKS[id]||{}).name||id;
+  const h=load().slice().sort((a,b)=>b.t-a.t);
+  $('#sheet').innerHTML=`<div class="between"><b>My checks</b><button class="txt" data-act="close">Close</button></div>
+  ${h.length?'<ul>'+h.slice(0,40).map(r=>`<li><span>${names(r.cat)}<small>${new Date(r.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</small></span><b>${r.pct}%</b><button class="txt" data-del="${r.id}" aria-label="Delete ${names(r.cat)} check">Delete</button></li>`).join('')+'</ul>':'<p class="dim">No checks yet. Pick a feeling and tap “Check my level”.</p>'}
+  <p class="dim">Saved only in this browser. Older checks of Self-Esteem, Motivation and Emotional Stability show a score where higher is healthier.</p>`;
+}
+$('#cats').innerHTML=SCEN.map(s=>`<button data-cat="${s.id}">${s.name}</button>`).join('');
+range.addEventListener('input',()=>{x=+range.value;sweep=false;hold=0;paint()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='play'){setPlay(!playing);if(playing){sweep=true;if(x>=500)x=0}paint()}
+  else if(d.cat){pickCat(d.cat,true);try{window.history.replaceState(null,'','#'+d.cat)}catch(e){}}
+  else if(d.ans)answer(+d.ans);
+  else if(d.del){save(load().filter(r=>r.id!==d.del));showSheet()}
+  else if(d.act==='start'){quiz={cat:sc.id,i:0,ans:[]};x=0;renderQuiz();paint()}
+  else if(d.act==='back'){quiz.i--;renderQuiz()}
+  else if(d.act==='history')showSheet();
+  else if(d.act==='close'){quiz=null;showSim()}
+});
+addEventListener('hashchange',()=>pickCat(location.hash.slice(1),true));
+window.claude?.hot?.snapshot(()=>({cat:sc.id,x,quiz}));
+function boot(d){
+  setPlay(playing);
+  pickCat(d?.cat||location.hash.slice(1),false);
+  if(d){x=d.x||0;sweep=false;if(d.quiz){quiz=d.quiz;renderQuiz()}}
+  paint();requestAnimationFrame(frame);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+</script></body></html>
