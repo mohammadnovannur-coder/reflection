@@ -1,0 +1,939 @@
+{
+ "ui": {
+  "appTitle": "Mind Mirror Selbstreflexion",
+  "intensity": "Intensität",
+  "heartRate": "Puls",
+  "fictional": "fiktiv",
+  "bpm": "S/min",
+  "mindState": "Gemütslage",
+  "intensityOf": "Intensität: {name}",
+  "play": "Simulation abspielen",
+  "pause": "Simulation pausieren",
+  "chooseFeeling": "Wähle ein Gefühl",
+  "checkLevel": "Mein Level checken",
+  "myChecks": "Meine Checks",
+  "disclaimer": "Eine fiktive Simulation zur Selbstreflexion. Keine medizinische Diagnose.",
+  "settings": "Einstellungen",
+  "language": "Sprache",
+  "close": "Schließen",
+  "back": "Zurück",
+  "done": "Fertig",
+  "checkProgress": "{name}-Check · {n} von {total}",
+  "pastTwoWeeks": "In den letzten zwei Wochen",
+  "yourEstimate": "Deine Einschätzung: {name}",
+  "shownAs": "Oben als {pct}% auf der 500%-Skala des Simulators angezeigt. Eine nicht-klinische Schätzung, keine Diagnose.",
+  "pattern": "Muster: {name}",
+  "support": "Hier kannst du ansetzen: {name}",
+  "care": "Ein hoher Wert ist ein guter Grund, mit einer Vertrauensperson oder einer Fachperson für psychische Gesundheit zu sprechen. Wenn du dich nicht sicher fühlst, wende dich sofort an den Notdienst. In Indonesien wähle 119 ext. 8 (Healing119). Für andere Länder siehe {link}.",
+  "noChecks": "Noch keine Checks. Wähle ein Gefühl und tippe auf „Mein Level checken“.",
+  "delete": "Löschen",
+  "deleteLabel": "{name}-Check löschen",
+  "savedNote": "Nur in diesem Browser gespeichert. Ältere Checks zu Selbstwertgefühl, Motivation und Emotionale Stabilität zeigen einen Wert, bei dem höher gesünder ist.",
+  "stageLabel": "{name} bei {pct} Prozent: {stage}. Untertitel: {caption}",
+  "unknownCaller": "unbekannt",
+  "todo": "TO-DO: {n}",
+  "loadError": "Die Sprache konnte nicht geladen werden. Prüf deine Verbindung und versuch es noch mal."
+ },
+ "quotes": [
+  "„",
+  "“"
+ ],
+ "options": [
+  "Nie",
+  "Selten",
+  "Manchmal",
+  "Oft",
+  "Fast immer"
+ ],
+ "levels": [
+  "Niedrig",
+  "Leicht",
+  "Mittel",
+  "Hoch",
+  "Sehr hoch"
+ ],
+ "oldNames": {
+  "stability": "Emotionale Stabilität",
+  "esteem": "Selbstwertgefühl",
+  "motivation": "Motivation",
+  "fatigue": "Mentale Erschöpfung",
+  "perfectionism": "Perfektionismus",
+  "comparison": "Sozialer Vergleich"
+ },
+ "cats": {
+  "overthinking": {
+   "name": "Grübeln",
+   "stages": [
+    "Vielleicht busy",
+    "Nicht verlieren",
+    "Sie hasst mich",
+    "Totaler Kollaps"
+   ],
+   "lines": [
+    [
+     "vielleicht hat sie nur zu tun",
+     "zugestellt vor 4 Min."
+    ],
+    [
+     "sie schläft bestimmt oder fährt",
+     "Handycheck alle 10 Sek."
+    ],
+    [
+     "ich will sie nicht verlieren",
+     "letzte 12 Nachrichten nochmal"
+    ],
+    [
+     "hab ich was Komisches gesagt??",
+     "online vor 2 Min. · nix"
+    ],
+    [
+     "sie verliert das Interesse",
+     "Magen sackt ab"
+    ],
+    [
+     "sie hat wen Besseres!!",
+     "HERZ SPRINGT AUS DER BRUST"
+    ],
+    [
+     "AUS. ICH BLEIB FÜR IMMER ALLEIN",
+     "500% KOMPLETTE HIRNSCHMELZE"
+    ]
+   ]
+  },
+  "obsession": {
+   "name": "Fixierung",
+   "stages": [
+    "Nur neugierig",
+    "Noch ein Blick",
+    "Kann nicht aufhören",
+    "Voll fixiert"
+   ],
+   "lines": [
+    [
+     "sie hat ein neues Foto",
+     "einmal gesehen"
+    ],
+    [
+     "moment, wer hat das geliked?",
+     "nochmal nachgeschaut"
+    ],
+    [
+     "nur noch kurz scrollen",
+     "47 Minuten weg"
+    ],
+    [
+     "ich muss wissen, wo sie ist",
+     "in den Hintergrund gezoomt"
+    ],
+    [
+     "ich denk nur noch an sie",
+     "Abendessen ausgefallen"
+    ],
+    [
+     "212 MAL GECHECKT HEUTE",
+     "SCHLAF? NIE GEHÖRT"
+    ],
+    [
+     "MEIN HIRN HAT NUR EINEN TAB: SIE",
+     "500% FIXIERUNG"
+    ]
+   ]
+  },
+  "stress": {
+   "name": "Stress",
+   "stages": [
+    "Voller Tag",
+    "Unter Druck",
+    "Land unter",
+    "Systemabsturz"
+   ],
+   "lines": [
+    [
+     "kurze Frage, wenn du Zeit hast?",
+     "1 neue Nachricht"
+    ],
+    [
+     "kannst du das auch übernehmen?",
+     "3 Deadlines"
+    ],
+    [
+     "wir brauchen das heute noch",
+     "Mittag am Schreibtisch"
+    ],
+    [
+     "wo bleibt der Bericht??",
+     "Schultern wie Beton"
+    ],
+    [
+     "alles ist dringend",
+     "14 ungelesen · alle rot"
+    ],
+    [
+     "ICH SCHAFF DAS NICHT ALLES!!",
+     "KIEFER FEST, KOPF DRÖHNT"
+    ],
+    [
+     "ALLES BRENNT",
+     "500% ÜBERLASTUNG"
+    ]
+   ]
+  },
+  "anxiety": {
+   "name": "Angst",
+   "stages": [
+    "Etwas unruhig",
+    "Was, wenn …",
+    "Gedankenspirale",
+    "Volle Panik"
+   ],
+   "lines": [
+    [
+     "unbekannte Nummer ruft an",
+     "wird schon nix sein"
+    ],
+    [
+     "warum ruft da wer an?",
+     "Hände werden warm"
+    ],
+    [
+     "was, wenn's was Schlimmes ist?",
+     "lieber nicht rangehen"
+    ],
+    [
+     "hab ich was Wichtiges vergessen?",
+     "Herz stolpert"
+    ],
+    [
+     "irgendwas stimmt hier nicht",
+     "kann nicht stillsitzen"
+    ],
+    [
+     "ICH KRIEG KEINE LUFT!!",
+     "JEDES GERÄUSCH IST ALARM"
+    ],
+    [
+     "ALLES WIRD SCHIEFGEHEN",
+     "500% ALARMMODUS"
+    ]
+   ]
+  },
+  "jealousy": {
+   "name": "Eifersucht",
+   "stages": [
+    "Halb so wild",
+    "Wer ist das?",
+    "Es brodelt",
+    "Eifersuchtsdrama"
+   ],
+   "lines": [
+    [
+     "sie ist mit wem unterwegs, cool",
+     "eine Story gesehen"
+    ],
+    [
+     "er wirkt ja … sehr nett",
+     "zweimal angeschaut"
+    ],
+    [
+     "warum lacht sie denn so?",
+     "seinen Namen gesucht"
+    ],
+    [
+     "so lacht sie bei mir nie",
+     "auf seinem Profil von 2021"
+    ],
+    [
+     "er ist größer, oder",
+     "alles wird verglichen"
+    ],
+    [
+     "DA LÄUFT DOCH WAS!!",
+     "TIPPEN UND LÖSCHEN"
+    ],
+    [
+     "SIE HEIRATET IHN, ICH WEISS ES",
+     "500% EIFERSUCHTSFLAMMEN"
+    ]
+   ]
+  },
+  "attachment": {
+   "name": "Bindung",
+   "stages": [
+    "Sie fehlt mir",
+    "Bitte bleib",
+    "Klammern",
+    "Herz überlastet"
+   ],
+   "lines": [
+    [
+     "bis morgen :)",
+     "warm ums Herz"
+    ],
+    [
+     "vermiss dich jetzt schon",
+     "ganze 11 Minuten her"
+    ],
+    [
+     "zwischen uns alles okay?",
+     "muss es hören"
+    ],
+    [
+     "bitte geh noch nicht",
+     "Pläne für sie abgesagt"
+    ],
+    [
+     "mein ganzer Tag hängt an dir",
+     "Laune folgt ihren Antworten"
+    ],
+    [
+     "VERLASS MICH NICHT!!",
+     "MIT BEIDEN HÄNDEN FESTGEKRALLT"
+    ],
+    [
+     "WER BIN ICH OHNE DICH",
+     "500% BINDUNGSÜBERLASTUNG"
+    ]
+   ]
+  },
+  "loneliness": {
+   "name": "Einsamkeit",
+   "stages": [
+    "Ruhiger Abend",
+    "Außen vor",
+    "Unsichtbar",
+    "Ganz allein"
+   ],
+   "lines": [
+    [
+     "ein Abend nur für mich, schön",
+     "Handy bleibt still"
+    ],
+    [
+     "was die anderen wohl machen",
+     "Gruppenchat geöffnet"
+    ],
+    [
+     "die waren ohne mich los?",
+     "Fotos gesehen"
+    ],
+    [
+     "keiner fragt, wie's mir geht",
+     "„hey“ getippt, gelöscht"
+    ],
+    [
+     "merkt wer, dass ich still bin?",
+     "der Raum wirkt riesig"
+    ],
+    [
+     "ICH PASS NIRGENDS DAZU",
+     "UNTER LEUTEN UND DOCH ALLEIN"
+    ],
+    [
+     "ALS OB MICH KEINER SIEHT",
+     "500% EINSAM · SCHREIB JEMANDEM"
+    ]
+   ]
+  },
+  "selfdoubt": {
+   "name": "Selbstzweifel",
+   "stages": [
+    "Nur kurz checken",
+    "Unsicher",
+    "Nicht gut genug",
+    "Kritiker ganz laut"
+   ],
+   "lines": [
+    [
+     "ich glaub, das lief okay",
+     "ein kleiner Zweifel"
+    ],
+    [
+     "war meine Antwort dumm?",
+     "Dauerschleife"
+    ],
+    [
+     "andere könnten das besser",
+     "Hand bleibt unten"
+    ],
+    [
+     "irgendwann fliege ich auf",
+     "Hochstapler-Gefühl"
+    ],
+    [
+     "wieso haben die mich genommen",
+     "Kompliment abgeprallt"
+    ],
+    [
+     "ICH BIN NICHT GUT GENUG!!",
+     "DER KRITIKER HAT DAS MIKRO"
+    ],
+    [
+     "JEDER FEHLER AUF VOLLER LAUTSTÄRKE",
+     "500% ZWEIFEL · KEIN FAKT"
+    ]
+   ]
+  },
+  "burnout": {
+   "name": "Burnout",
+   "stages": [
+    "Etwas müde",
+    "Akku wird leer",
+    "Auf Reserve",
+    "Ausgebrannt"
+   ],
+   "lines": [
+    [
+     "noch eine Aufgabe, dann Pause",
+     "Akku 80%"
+    ],
+    [
+     "warum dauert das so lange",
+     "dritter Kaffee"
+    ],
+    [
+     "den Satz fünfmal gelesen",
+     "nichts kommt an"
+    ],
+    [
+     "ich hab nichts mehr übrig",
+     "Wochenende half auch nicht"
+    ],
+    [
+     "ist mir inzwischen echt egal",
+     "starrt auf den Bildschirm"
+    ],
+    [
+     "GEHIRN ANTWORTET NICHT!!",
+     "AKKU 1%"
+    ],
+    [
+     "FAHRE JETZT RUNTER",
+     "500% BURNOUT"
+    ]
+   ]
+  },
+  "motivation": {
+   "name": "Antriebslosigkeit",
+   "stages": [
+    "Zäher Start",
+    "Aufschieben",
+    "Festgefahren",
+    "Wie eingefroren"
+   ],
+   "lines": [
+    [
+     "ich fang gleich an",
+     "Liste: 3 Sachen"
+    ],
+    [
+     "nur noch ein Video",
+     "schon Mittag"
+    ],
+    [
+     "was bringt das überhaupt",
+     "Plan verworfen"
+    ],
+    [
+     "ich krieg mich nicht hoch",
+     "seit 2 Stunden so"
+    ],
+    [
+     "nichts macht irgendwie Spaß",
+     "alles wirkt grau"
+    ],
+    [
+     "ICH KANN NICHTS ANFANGEN!!",
+     "DIE LISTE WIRD IMMER LÄNGER"
+    ],
+    [
+     "TOTALER STILLSTAND",
+     "500% FEST · PROBIER 2 MINUTEN"
+    ]
+   ]
+  },
+  "moodswings": {
+   "name": "Stimmungsschwankungen",
+   "stages": [
+    "Ziemlich stabil",
+    "Etwas wackelig",
+    "Achterbahn",
+    "Gefühlssturm"
+   ],
+   "lines": [
+    [
+     "heute ist eigentlich gut",
+     "summt vor sich hin"
+    ],
+    [
+     "boah, dieser Ton",
+     "Laune sinkt"
+    ],
+    [
+     "moment, jetzt bin ich happy",
+     "fünf Minuten später"
+    ],
+    [
+     "jetzt will ich heulen??",
+     "keine Ahnung, warum"
+    ],
+    [
+     "sprich mich nicht an. bleib da.",
+     "beides gleichzeitig"
+    ],
+    [
+     "ICH FÜHLE ALLES!!",
+     "LACHEN UND HEULEN"
+    ],
+    [
+     "WETTERBERICHT: ALLES AUF EINMAL",
+     "500% GEFÜHLSSTURM"
+    ]
+   ]
+  },
+  "anger": {
+   "name": "Wut",
+   "stages": [
+    "Leicht genervt",
+    "Gereizt",
+    "Stinksauer",
+    "Ausbruch"
+   ],
+   "lines": [
+    [
+     "er nimmt das letzte, na gut",
+     "leichtes Augenzucken"
+    ],
+    [
+     "hat er mich grad unterbrochen?",
+     "zählt bis zehn"
+    ],
+    [
+     "das macht er jedes Mal",
+     "Kiefer angespannt"
+    ],
+    [
+     "sag das nochmal. trau dich",
+     "tippt lange Antwort"
+    ],
+    [
+     "ich bin NICHT ruhig",
+     "Gesicht wird heiß"
+    ],
+    [
+     "JETZT REICHT'S!!",
+     "DAMPF AUS BEIDEN OHREN"
+    ],
+    [
+     "VULKANMODUS AKTIVIERT",
+     "500% GEH RAUS UND ATME"
+    ]
+   ]
+  }
+ },
+ "banks": {
+  "overthinking": {
+   "facets": [
+    [
+     "Vergangenes wiederkäuen",
+     "Wenn das Kopfkino startet, schreib eine Zeile: was passiert ist und was du gelernt hast. Dann wechsle bewusst zu etwas, das deine Hände beschäftigt."
+    ],
+    [
+     "Zukunft durchspielen",
+     "Prüf jedes Szenario: Kann ich heute etwas tun? Wenn ja, mach den kleinsten Schritt. Wenn nein, park es bis zu einer festen „Grübelzeit“."
+    ],
+    [
+     "Entscheidungsschleifen",
+     "Setz dir für kleine Entscheidungen ein Limit (2 Minuten) und nimm „gut genug“. Langes Abwägen lohnt sich nur bei Dingen, die schwer rückgängig zu machen sind."
+    ],
+    [
+     "Gedankenlärm in Ruhephasen",
+     "Schreib vor dem Schlafen fünf Minuten lang deinen Kopf leer und atme dann langsam, länger aus als ein."
+    ]
+   ],
+   "q": [
+    "Ich spiele Gespräche noch mal durch und überlege, was ich hätte sagen sollen.",
+    "Ich male mir aus, wie ein bevorstehendes Ereignis auf verschiedene Arten schiefgehen könnte.",
+    "Mir fallen einfache Entscheidungen schwer, etwa was ich esse oder anziehe.",
+    "Wenn ich mich hinlege, werden meine Gedanken schneller statt ruhiger.",
+    "Ein kleiner peinlicher Moment beschäftigt mich tagelang.",
+    "Ich lese versteckte Bedeutungen in kurze oder späte Nachrichten.",
+    "Nachdem ich etwas entschieden habe, stelle ich es immer wieder infrage.",
+    "Ich kann mich voll auf das konzentrieren, was gerade vor mir liegt.",
+    "Ich kann einen Fehler abhaken, sobald ich mich darum gekümmert habe.",
+    "Ich bereite mich auf Probleme vor, die sehr unwahrscheinlich sind.",
+    "Ich frage mehrere Leute nach ihrer Meinung, bevor ich mich festlegen kann.",
+    "Ich merke, dass ich in Gedanken versunken war und nicht mitbekommen habe, was passiert ist."
+   ]
+  },
+  "obsession": {
+   "facets": [
+    [
+     "Aufdringliche Gedanken",
+     "Statt den Gedanken wegzuschieben, benenne ihn („da ist er wieder“) und mach weiter mit dem, was du gerade tust. Dagegen anzukämpfen füttert ihn meist."
+    ],
+    [
+     "Kontrollieren und Wiederholen",
+     "Such dir eine Kontrolle aus, die du nur einmal machst. Nimm den Drang wahr, warte zwei Minuten und beobachte, wie er steigt und fällt, bevor du handelst."
+    ],
+    [
+     "Verengtes Leben",
+     "Halte dir jeden Tag einen Block für etwas frei, das nichts mit der Fixierung zu tun hat, und trag ihn wie einen Termin in deinen Kalender ein."
+    ],
+    [
+     "Schwer aufhören können",
+     "Nutz einen Stopp von außen: einen Timer in einem anderen Raum oder eine Verabredung direkt danach."
+    ]
+   ],
+   "q": [
+    "Ein bestimmter Gedanke oder ein Thema kommt den ganzen Tag immer wieder.",
+    "Ich kontrolliere dasselbe (ein Profil, ein Schloss, eine Nachricht) wieder und wieder.",
+    "Ich verschiebe Essen oder Schlaf, weil ich auf etwas fixiert bin.",
+    "Wenn ich anfange, etwas nachzuforschen, kann ich kaum aufhören.",
+    "Ungewollte Gedanken unterbrechen mich, während ich mit anderem beschäftigt bin.",
+    "Ich bin unruhig, bis Dinge auf eine bestimmte Art oder in einer bestimmten Reihenfolge erledigt sind.",
+    "Andere Hobbys sind eingeschlafen, weil eine Sache meine ganze Aufmerksamkeit bekommt.",
+    "Ich kann ein Interesse leicht beiseitelegen, wenn etwas anderes mich braucht.",
+    "Ich kann ohne große Mühe selbst bestimmen, worüber ich nachdenke.",
+    "Ich lese Gesendetes oder Geschriebenes noch oft durch, obwohl es längst raus ist.",
+    "Menschen, die mir nahestehen, haben angemerkt, wie abwesend und beschäftigt ich wirke.",
+    "Ich sage mir „nur noch einmal“ und mache dann weiter."
+   ]
+  },
+  "stress": {
+   "facets": [
+    [
+     "Überlastung",
+     "Schreib alles auf und markiere jeden Punkt: machen, verschieben, abgeben oder streichen. Schau heute nur auf die „Machen“-Liste."
+    ],
+    [
+     "Körperliche Anspannung",
+     "Lass dreimal am Tag die Schultern sinken, lockere den Kiefer und atme fünfmal langsam. Ein kurzer Spaziergang hilft auch, Spannung abzubauen."
+    ],
+    [
+     "Reizbarkeit",
+     "Bevor du gereizt antwortest, verschaff dir eine Pause: „Ich melde mich in zehn Minuten.“"
+    ],
+    [
+     "Keine Erholung",
+     "Plane ein kleines Erholungsritual mit klarem Anfang und Ende, z. B. Duschen, Dehnen oder Musik, während das Handy woanders liegt."
+    ]
+   ],
+   "q": [
+    "Ich habe mehr zu tun, als ich realistisch schaffen kann.",
+    "Ich merke verspannte Schultern, einen zusammengebissenen Kiefer oder Kopfschmerzen.",
+    "Bei kleinen Unterbrechungen fahre ich aus der Haut oder würde es am liebsten.",
+    "Selbst in meiner Freizeit verfolgen mich meine Pflichten.",
+    "Ich habe das Gefühl, ständig hinterherzuhinken.",
+    "Mein Magen oder Appetit reagiert, wenn der Druck steigt.",
+    "Ich habe weniger Geduld mit anderen als sonst.",
+    "Ich habe Pausen, nach denen ich mich erholt fühle.",
+    "Die Anforderungen an mich fühlen sich machbar an.",
+    "Ich bin körperlich unruhig oder kann nicht bequem sitzen.",
+    "Kleine Probleme fühlen sich an wie der Tropfen, der das Fass zum Überlaufen bringt.",
+    "Ich lasse Pausen ausfallen, weil scheinbar keine Zeit dafür ist."
+   ]
+  },
+  "anxiety": {
+   "facets": [
+    [
+     "Anhaltende Sorgen",
+     "Richte ein 15-minütiges „Sorgenfenster“ ein. Kommt außerhalb davon eine Sorge, notier sie und sag dir, dass du dich dann um sie kümmerst."
+    ],
+    [
+     "Körperlicher Alarm",
+     "Probier Grounding: Benenne 5 Dinge, die du siehst, 4, die du spürst, 3, die du hörst, 2, die du riechst, und 1, das du schmeckst."
+    ],
+    [
+     "Vermeidung",
+     "Such dir eine leicht unangenehme Situation und nähere dich ihr in einem kleinen Schritt. Wiederhole das, bis sie etwas kleiner wird."
+    ],
+    [
+     "Ungutes Vorgefühl",
+     "Schreib auf, was du befürchtest, was dafür und was dagegen spricht und was du tun würdest, wenn es passiert."
+    ]
+   ],
+   "q": [
+    "Wenn ich einmal anfange, mir Sorgen zu machen, kann ich schwer aufhören.",
+    "Mein Herz rast oder mein Atem verändert sich, obwohl nichts Dringendes passiert.",
+    "Ich meide Orte, Anrufe oder Aufgaben, weil sie mich nervös machen.",
+    "Ich habe das Gefühl, dass gleich etwas Schlimmes passiert.",
+    "Meine Sorgen springen von einem Thema zum nächsten.",
+    "Ich bin angespannt oder schrecke leicht zusammen.",
+    "Ich schiebe Dinge auf, weil ich fürchte, wie sie ausgehen könnten.",
+    "Ich fühle mich tagsüber einigermaßen sicher und ruhig.",
+    "Ich kann mit Ungewissheit umgehen, ohne mir viele Sorgen zu machen.",
+    "Vor alltäglichen Situationen werde ich zittrig, schwitze oder bin angespannt.",
+    "Ich brauche jemanden oder etwas, um Situationen durchzustehen, die mir Sorgen machen.",
+    "Bei unerwarteten Nachrichten oder unbekannten Nummern rechne ich mit dem Schlimmsten."
+   ]
+  },
+  "jealousy": {
+   "facets": [
+    [
+     "Vergleich mit anderen",
+     "Überleg, was du wirklich weißt, und trenn es von dem, was du dir nur ausmalst."
+    ],
+    [
+     "Nachschauen",
+     "Lass heute einmal den Blick auf das Profil aus und merk, wie der Drang nachlässt."
+    ],
+    [
+     "Angst, ersetzt zu werden",
+     "Sprich die Angst gegenüber einer Vertrauensperson offen aus, ohne jemanden zu beschuldigen."
+    ],
+    [
+     "Scharfe Reaktionen",
+     "Warte zwanzig Minuten mit der Antwort, wenn die Eifersucht hochkocht."
+    ]
+   ],
+   "q": [
+    "Ich vergleiche mich mit Leuten, die jemandem näherkommen, der mir wichtig ist.",
+    "Ich schaue in sozialen Medien nach, mit wem die Person Zeit verbringt.",
+    "Ich mache mir Sorgen, dass jemand anderes meinen Platz einnehmen könnte.",
+    "Ich werde kühl oder spitz, wenn die Person bestimmte Leute erwähnt.",
+    "Mich verunsichern Eigenschaften, die andere meiner Meinung nach haben und ich nicht.",
+    "Ich stelle Fragen vor allem, um zu prüfen, wo die Person war.",
+    "Ich fühle mich sicher, wenn die Person Zeit mit anderen genießt.",
+    "Ich kann ruhig über eifersüchtige Gefühle sprechen.",
+    "Ich achte darauf, wer ihre Beiträge liked oder kommentiert.",
+    "Ich stelle mir vor, dass die Person jemand anderen lieber mag."
+   ]
+  },
+  "attachment": {
+   "facets": [
+    [
+     "Suche nach Bestätigung",
+     "Bevor du um Bestätigung bittest, gib sie dir erst selbst. Wenn du sie dann noch brauchst, frag einmal und klar."
+    ],
+    [
+     "Verlustangst",
+     "Notier die Geschichte, die dein Kopf erzählt, und dann zwei andere, ganz gewöhnliche Erklärungen."
+    ],
+    [
+     "Stimmungsabhängigkeit",
+     "Plane jede Woche etwas, das dir guttut und nichts mit dieser Person zu tun hat."
+    ],
+    [
+     "Sich selbst zurückstellen",
+     "Frag dich, bevor du zustimmst: Was würde ich wählen, wenn ich wüsste, dass die Person so oder so bleibt?"
+    ]
+   ],
+   "q": [
+    "Ich möchte oft bestätigt bekommen, dass ich einem nahen Menschen noch wichtig bin.",
+    "Kommt eine Antwort langsamer als sonst, fürchte ich, dass sich die Person zurückzieht.",
+    "Meine Stimmung hängt davon ab, wie eine bestimmte Person mich behandelt.",
+    "Ich ändere meine Pläne, um für jemanden verfügbar zu sein.",
+    "Ich fühle mich in meinen engen Beziehungen sicher, ohne nachzuprüfen.",
+    "Ich mache mir Sorgen, ersetzt zu werden.",
+    "Ich kann meinen Tag genießen, wenn diese Person beschäftigt ist.",
+    "Ich verschweige Meinungen, die Abstand zwischen uns schaffen könnten.",
+    "Ich teste oder mache Andeutungen, um herauszufinden, wie wichtig ich jemandem bin.",
+    "Ich kann mir schwer vorstellen, klarzukommen, wenn sich eine bestimmte Bindung verändern würde.",
+    "Ich denke darüber nach, was die Person macht, wenn wir getrennt sind.",
+    "Neben meiner engsten Bindung pflege ich eigene Freundschaften und Interessen."
+   ]
+  },
+  "loneliness": {
+   "facets": [
+    [
+     "Sich ungesehen fühlen",
+     "Gib jemandem, dem du vertraust, eine etwas ehrlichere Antwort als sonst."
+    ],
+    [
+     "Fehlende Nähe",
+     "Schick heute jemandem eine konkrete Nachricht: eine Erinnerung, ein Dankeschön oder eine Einladung."
+    ],
+    [
+     "Außenseitergefühl",
+     "Mach bei etwas mit, das jede Woche stattfindet. Aus vertrauten Gesichtern wird leichter Verbindung als aus einmaligen Events."
+    ],
+    [
+     "Rückzug",
+     "Mach diese Woche einmal den ersten Schritt und sieh eine späte Antwort als normal an, nicht als Zurückweisung."
+    ]
+   ],
+   "q": [
+    "Ich habe das Gefühl, dass niemand wirklich weiß, was bei mir los ist.",
+    "Ich wünschte, ich hätte jemanden, mit dem ich Alltagsmomente teilen kann.",
+    "In einer Gruppe komme ich mir vor, als würde ich von außen zuschauen.",
+    "Ich warte, dass andere sich melden, statt selbst auf sie zuzugehen.",
+    "Es gibt jemanden, der mich gut versteht.",
+    "Ich sehne mich nach Gesellschaft, besonders zu bestimmten Tageszeiten.",
+    "Ich habe das Gefühl, irgendwo dazuzugehören.",
+    "Ich sage Einladungen ab, obwohl ein Teil von mir gern hingehen würde.",
+    "Meine Gespräche bleiben an der Oberfläche.",
+    "Ich habe Menschen, die ich anrufen kann, wenn etwas Wichtiges ist.",
+    "Ich fühle mich ausgeschlossen, wenn ich sehe, wie andere Zeit miteinander verbringen.",
+    "Ich behalte Probleme für mich, um niemandem zur Last zu fallen."
+   ]
+  },
+  "esteem": {
+   "facets": [
+    [
+     "Selbstwert",
+     "Schreib drei Dinge über dich auf, die keine Leistungen sind."
+    ],
+    [
+     "Innere Stimme",
+     "Formuliere einen harten Kommentar über dich so um, wie du ihn einem guten Freund sagen würdest."
+    ],
+    [
+     "Selbstvertrauen",
+     "Führe eine kleine „Geschafft“-Liste. Schau rein, bevor du etwas Neues probierst."
+    ],
+    [
+     "Grenzen",
+     "Übe diese Woche ein kleines Nein oder eine klare Vorliebe."
+    ]
+   ],
+   "q": [
+    "Ich fühle mich wertvoll, auch wenn ich gerade nichts leiste.",
+    "Wenn ich einen Fehler mache, rede ich geduldig mit mir.",
+    "Ich traue mir zu, neue Herausforderungen zu meistern.",
+    "Ich kann Nein sagen, ohne das Gefühl zu haben, etwas falsch gemacht zu haben.",
+    "Ich habe das Gefühl, nicht gut genug zu sein.",
+    "Ich beschimpfe mich in Gedanken.",
+    "Ich halte Ideen zurück, weil ich denke, dass sie nicht hörenswert sind.",
+    "Ich stimme Dingen zu, die ich nicht will, um gemocht zu werden.",
+    "Ich kann ein Kompliment annehmen, ohne es abzutun.",
+    "Ich kann meine Schwächen sehen, ohne mich über sie zu definieren.",
+    "Ich kann Stärken nennen, auf die ich mich verlasse.",
+    "Ich finde, dass meine Bedürfnisse genauso zählen wie die anderer."
+   ]
+  },
+  "fatigue": {
+   "facets": [
+    [
+     "Nachlassende Konzentration",
+     "Arbeite in 25-Minuten-Blöcken, mit nur einer Aufgabe vor dir und ausgeschalteten Benachrichtigungen."
+    ],
+    [
+     "Leerer Akku",
+     "Halte eine feste Aufstehzeit und eine Stunde zum Runterkommen ein. Hält die Müdigkeit wochenlang an, sprich mit medizinischem Fachpersonal darüber."
+    ],
+    [
+     "Reizüberflutung",
+     "Gönn dir täglich eine Zeit ohne Input: kein Scrollen, kein Audio, keine Nachrichten."
+    ],
+    [
+     "Emotionale Taubheit",
+     "Tu etwas Sanftes für die Sinne, z. B. Zeit draußen, warmes Wasser oder Kochen."
+    ]
+   ],
+   "q": [
+    "Ich lese dieselbe Zeile mehrmals, bevor sie ankommt.",
+    "Ich wache auf und fühle mich, als hätte ich mich nicht erholt.",
+    "Nachrichten und Benachrichtigungen überfordern mich.",
+    "Ich fühle mich taub oder wie abgekoppelt von allem um mich herum.",
+    "Ich vergesse, was ich gerade tun wollte.",
+    "Meine Energie ist lange vor Tagesende aufgebraucht.",
+    "Ich scrolle, ohne etwas aufzunehmen, weil zu mehr die Kraft fehlt.",
+    "Ich habe kaum noch emotionale Energie für andere.",
+    "Mein Denken fühlt sich klar und scharf an.",
+    "Ich habe genug Energie für das, was ich tun will.",
+    "Noch eine Entscheidung zu treffen fühlt sich nach zu viel an.",
+    "Ich spule meinen Alltag wie auf Autopilot ab."
+   ]
+  },
+  "motivation": {
+   "facets": [
+    [
+     "Ins Tun kommen",
+     "Verkleinere den ersten Schritt, bis er nur zwei Minuten dauert. Das Ziel ist anzufangen."
+    ],
+    [
+     "Dranbleiben",
+     "Arbeite in kurzen Runden mit sichtbarem Fortschritt und hake jede Runde ab."
+    ],
+    [
+     "Sinn",
+     "Vervollständige für eine Aufgabe den Satz: „Das ist mir wichtig, weil …“"
+    ],
+    [
+     "Belohnung und Interesse",
+     "Plane eine Aktivität rein aus Neugier, ohne dass etwas dabei herauskommen muss."
+    ]
+   ],
+   "q": [
+    "Ich kann Aufgaben ohne langen Kampf anfangen.",
+    "Ich bleibe dran, wenn etwas schwierig wird.",
+    "Womit ich meine Tage verbringe, fühlt sich lohnend an.",
+    "Ich freue mich auf Dinge.",
+    "Ich schiebe Sachen auf, bis der Druck unerträglich wird.",
+    "Ich gebe Pläne kurz nach dem Start wieder auf.",
+    "Ich frage mich, wozu ich mich überhaupt anstrenge.",
+    "Dinge, die mir früher Spaß gemacht haben, lassen mich kalt.",
+    "Bei Ideen, die mich interessieren, mache ich den ersten Schritt.",
+    "Ich bringe Wichtiges zu Ende, auch wenn niemand kontrolliert.",
+    "Ich habe Ziele, die sich wie meine eigenen anfühlen.",
+    "Ich bin neugierig darauf, etwas Neues zu lernen oder auszuprobieren."
+   ]
+  },
+  "stability": {
+   "facets": [
+    [
+     "Ausgeglichene Stimmung",
+     "Halte eine Woche lang morgens und abends deine Stimmung fest, um zu sehen, was sie beeinflusst."
+    ],
+    [
+     "Erholung",
+     "Stell dir eine persönliche Reset-Liste mit drei Dingen zusammen, die verlässlich helfen, und häng sie sichtbar auf."
+    ],
+    [
+     "Impulspause",
+     "Übe „Stopp, atmen, Gefühl benennen, entscheiden“. Fang in harmlosen Momenten an."
+    ],
+    [
+     "Emotionale Klarheit",
+     "Benenne einmal am Tag dein Gefühl mit einem genauen Wort (enttäuscht, nicht nur schlecht) und überleg, was es brauchen könnte."
+    ]
+   ],
+   "q": [
+    "Meine Stimmung bleibt an einem normalen Tag ziemlich gleichmäßig.",
+    "Nach Ärger oder Kummer werde ich in angemessener Zeit wieder ruhig.",
+    "Ich kann innehalten, bevor ich reagiere, wenn ich etwas stark empfinde.",
+    "Ich weiß, was ich fühle, während ich es fühle.",
+    "Meine Gefühle schwanken stark aus scheinbar kleinen Gründen.",
+    "Ein schlechter Moment ruiniert mir den restlichen Tag.",
+    "Ich sage oder tue im Eifer des Gefechts Dinge, die ich später bereue.",
+    "Ich spüre ein Gefühlschaos, das ich nicht entwirren kann.",
+    "Ich fühle mich innerlich geerdet, auch wenn viel los ist.",
+    "Ich kann mich selbst trösten, wenn etwas wehtut.",
+    "Ich kann anderer Meinung sein, ohne die Kontrolle über meine Reaktion zu verlieren.",
+    "Wenn ich aufgewühlt bin, kann ich anderen erklären, was ich brauche."
+   ]
+  },
+  "anger": {
+   "facets": [
+    [
+     "Kurze Zündschnur",
+     "Lerne dein erstes Körpersignal kennen und geh auf Abstand, sobald es auftaucht."
+    ],
+    [
+     "Lange aufgebracht",
+     "Beweg dich zehn Minuten, um die Ladung abzubauen."
+    ],
+    [
+     "Wutausbrüche",
+     "Schreib die Nachricht, schick sie nicht ab und lies sie morgen noch mal."
+    ],
+    [
+     "Nachtragen",
+     "Benenne, was du in dem Moment gebraucht hättest, und bitte direkt darum."
+    ]
+   ],
+   "q": [
+    "Kleine Ärgernisse machen mich schnell wütend.",
+    "Ich bin noch lange aufgebracht, wenn der Moment schon vorbei ist.",
+    "Wenn ich frustriert bin, werde ich laut oder knalle mit Sachen.",
+    "Ich spiele altes Unrecht noch mal durch und werde wieder wütend.",
+    "Ich spüre Hitze oder Anspannung aufsteigen, bevor ich denken kann.",
+    "Ich kann mich ohne große Mühe abregen.",
+    "Ich sage verletzende Dinge, die ich später bereue.",
+    "Ich kann kleine Kränkungen loslassen.",
+    "Ich habe das Gefühl, dass andere mich absichtlich provozieren.",
+    "Ich kann Ärger ausdrücken, ohne jemanden anzugreifen."
+   ]
+  }
+ }
+}

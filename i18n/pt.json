@@ -1,0 +1,939 @@
+{
+ "ui": {
+  "appTitle": "Espelho da Mente: autorreflexão",
+  "intensity": "Intensidade",
+  "heartRate": "Batimentos",
+  "fictional": "fictício",
+  "bpm": "bpm",
+  "mindState": "Estado mental",
+  "intensityOf": "Intensidade: {name}",
+  "play": "Iniciar simulação",
+  "pause": "Pausar simulação",
+  "chooseFeeling": "Escolha um sentimento",
+  "checkLevel": "Ver meu nível",
+  "myChecks": "Minhas avaliações",
+  "disclaimer": "Uma simulação fictícia para autorreflexão. Não é um diagnóstico médico.",
+  "settings": "Configurações",
+  "language": "Idioma",
+  "close": "Fechar",
+  "back": "Voltar",
+  "done": "Concluir",
+  "checkProgress": "Avaliação de {name} · {n} de {total}",
+  "pastTwoWeeks": "Nas últimas duas semanas",
+  "yourEstimate": "Sua estimativa de {name}",
+  "shownAs": "Exibida acima como {pct}% na escala de 500% do simulador. É uma estimativa não clínica, não um diagnóstico.",
+  "pattern": "Padrão: {name}",
+  "support": "Ponto para cuidar: {name}",
+  "care": "Uma estimativa alta é um bom motivo para conversar com alguém de confiança ou com um profissional de saúde mental. Se você não se sentir em segurança, procure um serviço de emergência agora. Na Indonésia, ligue para 119 ext. 8 (Healing119). Em outros países, veja {link}.",
+  "noChecks": "Nenhuma avaliação ainda. Escolha um sentimento e toque em “Ver meu nível”.",
+  "delete": "Excluir",
+  "deleteLabel": "Excluir avaliação de {name}",
+  "savedNote": "Salvo somente neste navegador. Avaliações antigas de Autoestima, Motivação e Estabilidade emocional mostram uma pontuação em que quanto maior, mais saudável.",
+  "stageLabel": "{name} em {pct} por cento: {stage}. Legenda: {caption}",
+  "unknownCaller": "desconhecido",
+  "todo": "A FAZER: {n}",
+  "loadError": "Não foi possível carregar o idioma. Verifique sua conexão e tente de novo."
+ },
+ "quotes": [
+  "“",
+  "”"
+ ],
+ "options": [
+  "Nunca",
+  "Raramente",
+  "Às vezes",
+  "Com frequência",
+  "Quase sempre"
+ ],
+ "levels": [
+  "Baixo",
+  "Leve",
+  "Moderado",
+  "Alto",
+  "Muito alto"
+ ],
+ "oldNames": {
+  "stability": "Estabilidade emocional",
+  "esteem": "Autoestima",
+  "motivation": "Motivação",
+  "fatigue": "Cansaço mental",
+  "perfectionism": "Perfeccionismo",
+  "comparison": "Comparação social"
+ },
+ "cats": {
+  "overthinking": {
+   "name": "Pensar demais",
+   "stages": [
+    "Deve tá ocupada",
+    "Não posso perder",
+    "Ela me odeia",
+    "Surto total"
+   ],
+   "lines": [
+    [
+     "ela só deve tá ocupada",
+     "entregue há 4 min"
+    ],
+    [
+     "deve tá dormindo ou dirigindo",
+     "olhando o cel a cada 10s"
+    ],
+    [
+     "não quero perder ela",
+     "relendo as últimas 12 msgs"
+    ],
+    [
+     "falei alguma coisa estranha??",
+     "online há 2 min · sem resposta"
+    ],
+    [
+     "ela tá perdendo o interesse",
+     "frio na barriga"
+    ],
+    [
+     "ela achou alguém melhor!!",
+     "CORAÇÃO SAINDO PELA BOCA"
+    ],
+    [
+     "ACABOU, VOU FICAR SOZINHO PRA SEMPRE",
+     "500% CÉREBRO EM PANE TOTAL"
+    ]
+   ]
+  },
+  "obsession": {
+   "name": "Obsessão",
+   "stages": [
+    "Só curioso",
+    "Só mais uma",
+    "Não consigo parar",
+    "Fixação total"
+   ],
+   "lines": [
+    [
+     "ela postou foto nova",
+     "visto uma vez"
+    ],
+    [
+     "pera, quem curtiu isso?",
+     "olhando de novo"
+    ],
+    [
+     "só mais uma roladinha",
+     "lá se foram 47 minutos"
+    ],
+    [
+     "preciso saber onde ela tá",
+     "zoom no fundo da foto"
+    ],
+    [
+     "só consigo pensar nela",
+     "pulei a janta"
+    ],
+    [
+     "JÁ OLHEI 212 VEZES HOJE",
+     "DORMIR? NEM SEI O QUE É"
+    ],
+    [
+     "MINHA MENTE SÓ TEM UMA ABA: ELA",
+     "500% OBSESSÃO TRAVADA"
+    ]
+   ]
+  },
+  "stress": {
+   "name": "Estresse",
+   "stages": [
+    "Dia corrido",
+    "Sob pressão",
+    "Me afogando",
+    "Pane no sistema"
+   ],
+   "lines": [
+    [
+     "vê uma coisinha quando puder?",
+     "1 nova mensagem"
+    ],
+    [
+     "consegue pegar mais essa?",
+     "3 prazos"
+    ],
+    [
+     "precisamos disso pra hoje",
+     "almoço na mesa do trampo"
+    ],
+    [
+     "cadê esse relatório??",
+     "ombros duros que nem pedra"
+    ],
+    [
+     "tudo é urgente",
+     "14 não lidas · tudo no vermelho"
+    ],
+    [
+     "NÃO DOU CONTA DE TUDO!!",
+     "MANDÍBULA TRAVADA, CABEÇA LATEJANDO"
+    ],
+    [
+     "TÁ TUDO PEGANDO FOGO",
+     "500% SOBRECARGA"
+    ]
+   ]
+  },
+  "anxiety": {
+   "name": "Ansiedade",
+   "stages": [
+    "Meio inquieto",
+    "E se…",
+    "Só piora",
+    "Pânico total"
+   ],
+   "lines": [
+    [
+     "número desconhecido ligando",
+     "não deve ser nada"
+    ],
+    [
+     "por que alguém ia ligar?",
+     "mãos começando a suar"
+    ],
+    [
+     "e se for notícia ruim?",
+     "não vou atender"
+    ],
+    [
+     "esqueci algo importante?",
+     "coração falhando"
+    ],
+    [
+     "tem alguma coisa errada, certeza",
+     "não consigo parar quieto"
+    ],
+    [
+     "NÃO CONSIGO RESPIRAR DIREITO!!",
+     "TODO BARULHO É UM ALARME"
+    ],
+    [
+     "VAI DAR TUDO ERRADO",
+     "500% MODO ALERTA"
+    ]
+   ]
+  },
+  "jealousy": {
+   "name": "Ciúme",
+   "stages": [
+    "De boa",
+    "Quem é esse?",
+    "Fervendo",
+    "Surto de ciúme"
+   ],
+   "lines": [
+    [
+     "ela tá com um amigo, de boa",
+     "vi um story"
+    ],
+    [
+     "ele parece… bem simpático",
+     "assisti duas vezes"
+    ],
+    [
+     "por que ela tá rindo assim?",
+     "pesquisando o nome dele"
+    ],
+    [
+     "comigo ela nunca ri assim",
+     "no perfil dele, lá em 2021"
+    ],
+    [
+     "ele é mais alto, né?",
+     "comparando tudo"
+    ],
+    [
+     "CERTEZA QUE TÃO FICANDO!!",
+     "DIGITANDO E APAGANDO"
+    ],
+    [
+     "ELA VAI CASAR COM ELE, EU SEI",
+     "500% VERDE DE CIÚME"
+    ]
+   ]
+  },
+  "attachment": {
+   "name": "Apego",
+   "stages": [
+    "Com saudade",
+    "Fica mais",
+    "Grudado",
+    "Coração lotado"
+   ],
+   "lines": [
+    [
+     "até amanhã :)",
+     "coração quentinho"
+    ],
+    [
+     "já tô com saudade",
+     "faz 11 minutos"
+    ],
+    [
+     "a gente tá bem, né?",
+     "preciso ouvir isso"
+    ],
+    [
+     "não vai ainda, por favor",
+     "desmarquei tudo por ela"
+    ],
+    [
+     "meu dia inteiro depende de você",
+     "o humor segue as respostas dela"
+    ],
+    [
+     "NÃO ME DEIXA!!",
+     "SEGURANDO COM AS DUAS MÃOS"
+    ],
+    [
+     "QUEM SOU EU SEM VOCÊ",
+     "500% APEGO NO MÁXIMO"
+    ]
+   ]
+  },
+  "loneliness": {
+   "name": "Solidão",
+   "stages": [
+    "Noite calma",
+    "Fiquei de fora",
+    "Invisível",
+    "Sozinho demais"
+   ],
+   "lines": [
+    [
+     "uma noite só minha, que bom",
+     "celular quietinho"
+    ],
+    [
+     "o que será que a galera tá fazendo",
+     "abri o grupo"
+    ],
+    [
+     "foram sem mim?",
+     "vi as fotos"
+    ],
+    [
+     "ninguém perguntou como eu tô",
+     "digitei “oi” e apaguei"
+    ],
+    [
+     "alguém notaria que sumi?",
+     "o quarto parece enorme"
+    ],
+    [
+     "NÃO ME ENCAIXO EM LUGAR NENHUM",
+     "CERCADO DE GENTE E SOZINHO"
+    ],
+    [
+     "PARECE QUE NINGUÉM ME VÊ",
+     "500% SÓ · CHAMA UMA PESSOA"
+    ]
+   ]
+  },
+  "selfdoubt": {
+   "name": "Insegurança",
+   "stages": [
+    "Só conferindo",
+    "Sei não",
+    "Não sou o bastante",
+    "Crítico no talo"
+   ],
+   "lines": [
+    [
+     "acho que foi tudo bem",
+     "uma duvidazinha"
+    ],
+    [
+     "minha resposta foi boba?",
+     "repassando na cabeça"
+    ],
+    [
+     "outra pessoa faria melhor",
+     "a mão continua abaixada"
+    ],
+    [
+     "vão acabar descobrindo",
+     "me sentindo uma fraude"
+    ],
+    [
+     "por que me escolheram?",
+     "o elogio bateu e voltou"
+    ],
+    [
+     "NÃO SOU BOM O BASTANTE!!",
+     "O CRÍTICO PEGOU O MICROFONE"
+    ],
+    [
+     "TODO DEFEITO NO VOLUME MÁXIMO",
+     "500% DÚVIDA · NÃO É FATO"
+    ]
+   ]
+  },
+  "burnout": {
+   "name": "Esgotamento",
+   "stages": [
+    "Meio cansado",
+    "Pouca energia",
+    "No limite",
+    "Esgotado"
+   ],
+   "lines": [
+    [
+     "só mais uma tarefa e descanso",
+     "bateria 80%"
+    ],
+    [
+     "por que tá demorando tanto",
+     "terceiro café"
+    ],
+    [
+     "li essa linha cinco vezes",
+     "nada entra na cabeça"
+    ],
+    [
+     "não sobrou nada em mim",
+     "o fim de semana não adiantou"
+    ],
+    [
+     "nem ligo mais",
+     "encarando a tela"
+    ],
+    [
+     "O CÉREBRO NÃO RESPONDE!!",
+     "BATERIA 1%"
+    ],
+    [
+     "DESLIGANDO AGORA",
+     "500% ESGOTADO"
+    ]
+   ]
+  },
+  "motivation": {
+   "name": "Desmotivação",
+   "stages": [
+    "Devagar, quase",
+    "Enrolando",
+    "Empacado",
+    "Travado de vez"
+   ],
+   "lines": [
+    [
+     "já já eu começo",
+     "lista: 3 coisas"
+    ],
+    [
+     "só mais um vídeo antes",
+     "já é meio-dia"
+    ],
+    [
+     "pra que isso, afinal",
+     "plano abandonado"
+    ],
+    [
+     "não consigo me mexer",
+     "mesma posição há 2 horas"
+    ],
+    [
+     "nada parece divertido",
+     "tudo meio cinza"
+    ],
+    [
+     "NÃO CONSIGO COMEÇAR NADA!!",
+     "A LISTA SÓ CRESCE"
+    ],
+    [
+     "PARALISIA TOTAL",
+     "500% TRAVADO · TENTA 2 MINUTOS"
+    ]
+   ]
+  },
+  "moodswings": {
+   "name": "Humor instável",
+   "stages": [
+    "Quase estável",
+    "Balançando",
+    "Montanha-russa",
+    "Tempestade"
+   ],
+   "lines": [
+    [
+     "hoje até que tá tudo bem",
+     "cantarolando"
+    ],
+    [
+     "affe, esse tom",
+     "o humor caiu"
+    ],
+    [
+     "pera, agora tô feliz",
+     "cinco minutos depois"
+    ],
+    [
+     "agora quero chorar??",
+     "sem ideia do motivo"
+    ],
+    [
+     "não fala comigo. não vai embora.",
+     "os dois ao mesmo tempo"
+    ],
+    [
+     "TÔ SENTINDO TUDO!!",
+     "RINDO E CHORANDO"
+    ],
+    [
+     "PREVISÃO DO TEMPO: TUDO JUNTO",
+     "500% TEMPESTADE DE HUMOR"
+    ]
+   ]
+  },
+  "anger": {
+   "name": "Raiva",
+   "stages": [
+    "Meio irritado",
+    "Irritado",
+    "Bufando",
+    "Erupção"
+   ],
+   "lines": [
+    [
+     "ele pegou o último, beleza",
+     "olho tremendo de leve"
+    ],
+    [
+     "ele me interrompeu mesmo?",
+     "contando até dez"
+    ],
+    [
+     "toda vez ele faz isso",
+     "dentes cerrados"
+    ],
+    [
+     "repete. quero ver",
+     "rascunhando um textão"
+    ],
+    [
+     "eu NÃO tô calmo",
+     "rosto esquentando"
+    ],
+    [
+     "AGORA CHEGA!!",
+     "FUMAÇA PELAS ORELHAS"
+    ],
+    [
+     "MODO VULCÃO ATIVADO",
+     "500% SAI E RESPIRA"
+    ]
+   ]
+  }
+ },
+ "banks": {
+  "overthinking": {
+   "facets": [
+    [
+     "Remoer o passado",
+     "Quando o replay começar, escreva em uma linha o que aconteceu e o que você aprendeu. Depois passe de propósito para uma tarefa que ocupe as mãos."
+    ],
+    [
+     "Simular o futuro",
+     "Faça um teste com cada cenário: há algo que posso fazer hoje? Se sim, faça o menor passo. Se não, deixe para um “horário de pensar” já marcado."
+    ],
+    [
+     "Decisões em círculo",
+     "Dê um prazo às pequenas decisões (2 minutos) e escolha o “bom o suficiente”. Guarde a reflexão longa para o que é difícil de desfazer."
+    ],
+    [
+     "Ruído mental no descanso",
+     "Antes de dormir, passe tudo da cabeça para o papel por cinco minutos e depois respire devagar, soltando o ar por mais tempo do que puxa."
+    ]
+   ],
+   "q": [
+    "Fico repassando conversas e pensando no que deveria ter dito.",
+    "Imagino várias formas de um acontecimento futuro dar errado.",
+    "Tenho dificuldade em fazer escolhas simples, como o que comer ou vestir.",
+    "Quando me deito, os pensamentos aceleram em vez de acalmar.",
+    "Um pequeno constrangimento fica na minha cabeça por dias.",
+    "Procuro significados ocultos em mensagens curtas ou demoradas.",
+    "Depois de decidir algo, continuo reabrindo a questão.",
+    "Consigo dar toda a minha atenção ao que está na minha frente.",
+    "Consigo deixar um erro para trás depois de ter lidado com ele.",
+    "Eu me preparo para problemas muito improváveis.",
+    "Peço a opinião de várias pessoas antes de conseguir me decidir.",
+    "Percebo que me perdi em pensamentos e não vi o que estava acontecendo."
+   ]
+  },
+  "obsession": {
+   "facets": [
+    [
+     "Foco intrusivo",
+     "Em vez de afastar o pensamento, dê um nome a ele (“olha ele aí de novo”) e volte ao que estava fazendo. Lutar contra ele costuma alimentá-lo."
+    ],
+    [
+     "Conferir e repetir",
+     "Escolha uma conferência para fazer só uma vez. Note a vontade, espere dois minutos e observe-a subir e baixar antes de agir."
+    ],
+    [
+     "Vida mais estreita",
+     "Reserve um horário por dia para algo sem relação com a fixação e coloque na agenda como um compromisso."
+    ],
+    [
+     "Dificuldade de parar",
+     "Use um freio externo: um timer em outro cômodo ou algo combinado com outra pessoa logo em seguida."
+    ]
+   ],
+   "q": [
+    "Um mesmo pensamento ou assunto volta várias vezes ao longo do dia.",
+    "Confiro a mesma coisa (um perfil, uma fechadura, uma mensagem) várias e várias vezes.",
+    "Adio refeições ou o sono por causa de algo em que estou fixado.",
+    "Quando começo a pesquisar algo, acho muito difícil parar.",
+    "Pensamentos indesejados me interrompem enquanto faço outras coisas.",
+    "Sinto desconforto até que as coisas sejam feitas de um jeito ou numa ordem específica.",
+    "Outros passatempos perderam espaço porque uma única coisa toma a minha atenção.",
+    "Consigo deixar um interesse de lado facilmente quando outra coisa precisa de mim.",
+    "Consigo escolher no que pensar sem muito esforço.",
+    "Releio várias vezes o que enviei ou escrevi, mesmo depois que já foi.",
+    "Pessoas próximas já comentaram que pareço muito preocupado.",
+    "Digo a mim mesmo “só mais uma vez” e continuo."
+   ]
+  },
+  "stress": {
+   "facets": [
+    [
+     "Sobrecarga",
+     "Liste tudo e marque cada item: fazer, adiar, delegar ou descartar. Hoje, olhe só a lista de “fazer”."
+    ],
+    [
+     "Tensão no corpo",
+     "Três vezes por dia, solte os ombros, relaxe a mandíbula e respire devagar cinco vezes. Uma caminhada curta também ajuda a liberar a tensão."
+    ],
+    [
+     "Irritabilidade",
+     "Antes de responder com irritação, ganhe uma pausa: “Te respondo daqui a dez minutos.”"
+    ],
+    [
+     "Sem recuperação",
+     "Marque um pequeno ritual de recuperação com começo e fim claros, como um banho, um alongamento ou música com o celular longe."
+    ]
+   ],
+   "q": [
+    "Tenho mais coisas a fazer do que consigo realisticamente terminar.",
+    "Noto ombros tensos, mandíbula travada ou dores de cabeça.",
+    "Pequenas interrupções me fazem explodir ou ter vontade de explodir.",
+    "Mesmo no tempo livre, as responsabilidades me acompanham.",
+    "Sinto que estou sempre correndo atrás do prejuízo.",
+    "Meu estômago ou apetite reage quando a pressão aumenta.",
+    "Tenho menos paciência com as pessoas do que o normal.",
+    "Faço pausas que me deixam renovado.",
+    "As cobranças sobre mim parecem administráveis.",
+    "Sinto agitação no corpo ou não consigo ficar à vontade parado.",
+    "Problemas pequenos parecem a gota d’água.",
+    "Deixo de descansar porque parece que não há tempo para isso."
+   ]
+  },
+  "anxiety": {
+   "facets": [
+    [
+     "Preocupação persistente",
+     "Tenha uma “janela de preocupação” de 15 minutos. Fora dela, anote a preocupação e diga a si mesmo que vai cuidar dela nesse horário."
+    ],
+    [
+     "Alarme do corpo",
+     "Experimente se ancorar no presente: diga 5 coisas que vê, 4 que sente no corpo, 3 que ouve, 2 cheiros e 1 sabor."
+    ],
+    [
+     "Evitação",
+     "Escolha uma situação um pouco desconfortável e se aproxime dela com um pequeno passo. Repita até ela encolher um pouco."
+    ],
+    [
+     "Sensação de que algo ruim vem",
+     "Escreva o resultado que teme, os indícios a favor e contra e o que você faria se acontecesse."
+    ]
+   ],
+   "q": [
+    "Acho difícil parar de me preocupar depois que começo.",
+    "Meu coração dispara ou minha respiração muda sem que nada urgente esteja acontecendo.",
+    "Evito lugares, ligações ou tarefas porque me deixam nervoso.",
+    "Tenho a sensação de que algo ruim está para acontecer.",
+    "Minha preocupação pula de um assunto para outro.",
+    "Sinto os nervos à flor da pele ou me assusto fácil.",
+    "Adio coisas por causa do modo como elas podem terminar.",
+    "Sinto uma segurança e uma calma razoáveis durante o dia.",
+    "Consigo encarar a incerteza sem me preocupar muito.",
+    "Sinto tremores, suor ou tensão antes de situações comuns.",
+    "Dependo de alguém ou de algo para passar por situações que me preocupam.",
+    "Uma notícia inesperada ou um número desconhecido me faz esperar o pior."
+   ]
+  },
+  "jealousy": {
+   "facets": [
+    [
+     "Comparação com rival",
+     "Pense no que você realmente sabe e separe isso do que você imagina."
+    ],
+    [
+     "Vigiar",
+     "Deixe de olhar o perfil da pessoa uma vez hoje e note a vontade diminuir."
+    ],
+    [
+     "Medo de perder o lugar",
+     "Diga o medo com clareza a alguém de confiança, sem acusar ninguém."
+    ],
+    [
+     "Reações ríspidas",
+     "Quando o ciúme disparar, espere vinte minutos antes de responder."
+    ]
+   ],
+   "q": [
+    "Eu me comparo com pessoas que se aproximam de alguém de quem gosto.",
+    "Olho as redes sociais para ver com quem essa pessoa passa o tempo.",
+    "Tenho medo de que outra pessoa tome o meu lugar.",
+    "Fico frio ou ríspido quando essa pessoa menciona certas pessoas.",
+    "Sinto a ameaça de qualidades que acho que os outros têm e eu não.",
+    "Faço perguntas principalmente para conferir onde a pessoa esteve.",
+    "Sinto segurança quando essa pessoa curte a companhia de outros.",
+    "Consigo falar sobre o ciúme com calma.",
+    "Reparo em quem curte ou comenta as publicações dessa pessoa.",
+    "Imagino essa pessoa preferindo outra."
+   ]
+  },
+  "attachment": {
+   "facets": [
+    [
+     "Busca por garantias",
+     "Antes de pedir uma garantia, ofereça-a a si mesmo; depois, se ainda precisar, peça uma vez e com clareza."
+    ],
+    [
+     "Medo de perder alguém",
+     "Anote a história que sua mente está contando e depois liste duas outras explicações comuns."
+    ],
+    [
+     "Humor dependente",
+     "Planeje toda semana algo que faça bem e que não envolva essa pessoa."
+    ],
+    [
+     "Deixar-se de lado",
+     "Antes de concordar, pergunte-se: o que eu escolheria se soubesse que a pessoa ficaria de qualquer jeito?"
+    ]
+   ],
+   "q": [
+    "Quero confirmações frequentes de que alguém próximo ainda se importa.",
+    "Uma resposta mais lenta que o normal me faz temer que a pessoa esteja se afastando.",
+    "Meu humor depende de como uma pessoa específica me trata.",
+    "Mudo meus planos para estar disponível para alguém.",
+    "Sinto segurança nas minhas relações próximas sem precisar conferir.",
+    "Tenho medo de ser substituído.",
+    "Consigo aproveitar o dia quando essa pessoa está ocupada.",
+    "Escondo opiniões que poderiam criar distância entre nós.",
+    "Testo ou dou indiretas para descobrir o quanto alguém se importa.",
+    "Acho difícil imaginar como eu lidaria se um certo vínculo mudasse.",
+    "Fico pensando no que essa pessoa está fazendo quando não estamos juntos.",
+    "Mantenho minhas próprias amizades e interesses junto com meu vínculo mais próximo."
+   ]
+  },
+  "loneliness": {
+   "facets": [
+    [
+     "Não se sentir visto",
+     "Dê a alguém de confiança uma resposta um pouco mais sincera que o normal."
+    ],
+    [
+     "Falta de proximidade",
+     "Mande hoje uma mensagem específica a alguém: uma lembrança, um agradecimento ou um convite."
+    ],
+    [
+     "Sentir-se de fora",
+     "Entre em uma atividade que se repita toda semana. Rostos conhecidos viram conexão mais fácil do que eventos isolados."
+    ],
+    [
+     "Isolamento",
+     "Dê o primeiro passo uma vez nesta semana e encare uma resposta demorada como algo comum, não como rejeição."
+    ]
+   ],
+   "q": [
+    "Sinto que ninguém sabe de verdade o que se passa comigo.",
+    "Queria ter alguém com quem dividir os momentos do dia a dia.",
+    "Em grupo, sinto que estou assistindo de fora.",
+    "Espero que os outros me procurem em vez de eu procurar.",
+    "Existe alguém que me entende bem.",
+    "Sinto um aperto por falta de companhia, principalmente em certas horas do dia.",
+    "Sinto que pertenço a algum lugar.",
+    "Recuso convites mesmo quando uma parte de mim quer ir.",
+    "Minhas conversas ficam na superfície.",
+    "Tenho pessoas para quem posso ligar quando algo importante acontece.",
+    "Sinto que fiquei de fora quando vejo os outros juntos.",
+    "Guardo os problemas para mim para não ser um peso para ninguém."
+   ]
+  },
+  "esteem": {
+   "facets": [
+    [
+     "Valor próprio",
+     "Escreva três coisas sobre você que não sejam conquistas."
+    ],
+    [
+     "Voz interior",
+     "Reescreva uma crítica dura a si mesmo do jeito que você diria a um bom amigo."
+    ],
+    [
+     "Confiança",
+     "Mantenha uma pequena lista de coisas feitas. Releia antes de tentar algo novo."
+    ],
+    [
+     "Limites",
+     "Nesta semana, pratique um pequeno não ou uma preferência clara."
+    ]
+   ],
+   "q": [
+    "Sinto que tenho valor mesmo quando não estou conquistando nada.",
+    "Quando erro, falo comigo com paciência.",
+    "Confio em mim para lidar com novos desafios.",
+    "Consigo dizer não sem sentir que fiz algo errado.",
+    "Sinto que não sou bom o bastante.",
+    "Eu me xingo em pensamento.",
+    "Guardo ideias porque acho que não vale a pena ouvi-las.",
+    "Aceito coisas que não quero para que gostem de mim.",
+    "Consigo aceitar um elogio sem desconversar.",
+    "Consigo ver meus defeitos sem deixar que me definam.",
+    "Consigo citar pontos fortes com os quais conto.",
+    "Acredito que minhas necessidades importam tanto quanto as dos outros."
+   ]
+  },
+  "fatigue": {
+   "facets": [
+    [
+     "Foco sumindo",
+     "Trabalhe em blocos de 25 minutos, com uma só tarefa à vista e as notificações desligadas."
+    ],
+    [
+     "Bateria fraca",
+     "Mantenha um horário fixo para acordar e uma hora para desacelerar à noite. Se o cansaço durar semanas, fale com um profissional de saúde."
+    ],
+    [
+     "Excesso de tela e estímulos",
+     "Faça por dia uma pausa sem nada entrando: sem rolar a tela, sem áudio, sem mensagens."
+    ],
+    [
+     "Anestesia emocional",
+     "Faça algo gentil que envolva os sentidos, como ficar ao ar livre, usar água morna ou cozinhar."
+    ]
+   ],
+   "q": [
+    "Leio a mesma linha várias vezes até entender.",
+    "Acordo com a sensação de não ter descansado.",
+    "Mensagens e notificações parecem demais para mim.",
+    "Sinto uma dormência ou um distanciamento do que está ao meu redor.",
+    "Esqueço o que ia fazer.",
+    "Minha energia acaba bem antes do fim do dia.",
+    "Fico rolando a tela sem absorver nada porque não consigo fazer mais.",
+    "Sobra pouca energia emocional para as pessoas.",
+    "Meu raciocínio está afiado e claro.",
+    "Tenho energia suficiente para o que quero fazer.",
+    "Tomar mais uma decisão parece demais.",
+    "Faço minha rotina no piloto automático."
+   ]
+  },
+  "motivation": {
+   "facets": [
+    [
+     "Começar",
+     "Diminua o primeiro passo até que ele leve dois minutos. O objetivo é começar."
+    ],
+    [
+     "Persistência",
+     "Trabalhe em rodadas curtas com progresso visível e marque cada uma como feita."
+    ],
+    [
+     "Sentido",
+     "Complete esta frase para uma tarefa: “Isso importa para mim porque…”"
+    ],
+    [
+     "Recompensa e interesse",
+     "Planeje uma atividade só por curiosidade, sem precisar de resultado."
+    ]
+   ],
+   "q": [
+    "Consigo começar tarefas sem uma longa luta.",
+    "Continuo mesmo quando algo fica difícil.",
+    "Sinto que aquilo em que passo meus dias vale a pena.",
+    "Tenho coisas que espero com vontade.",
+    "Adio as coisas até a pressão ficar insuportável.",
+    "Abandono planos logo depois de começar.",
+    "Eu me pergunto de que adiantam meus esforços.",
+    "Coisas de que eu gostava parecem sem graça.",
+    "Dou o primeiro passo em ideias que me interessam.",
+    "Termino o que importa mesmo sem ninguém cobrar.",
+    "Tenho objetivos que sinto que são meus.",
+    "Sinto curiosidade de aprender ou experimentar algo novo."
+   ]
+  },
+  "stability": {
+   "facets": [
+    [
+     "Humor estável",
+     "Anote o humor de manhã e à noite por uma semana para ver o que mexe com ele."
+    ],
+    [
+     "Recuperação",
+     "Monte sua lista de três coisas que ajudam de verdade a se recompor e deixe-a visível."
+    ],
+    [
+     "Pausa no impulso",
+     "Pratique “parar, respirar, nomear o sentimento, escolher”. Comece por situações de pouco peso."
+    ],
+    [
+     "Clareza emocional",
+     "Uma vez por dia, dê ao que sente uma palavra precisa (decepção, não só “mal”) e pense no que esse sentimento precisa."
+    ]
+   ],
+   "q": [
+    "Meu humor se mantém bem constante em um dia comum.",
+    "Depois de um aborrecimento, volto à calma em um tempo razoável.",
+    "Consigo fazer uma pausa antes de reagir quando sinto algo forte.",
+    "Consigo dizer o que estou sentindo enquanto sinto.",
+    "Meus sentimentos mudam bruscamente por motivos que parecem pequenos.",
+    "Um único momento ruim estraga o resto do meu dia.",
+    "No calor do momento, digo ou faço coisas de que me arrependo depois.",
+    "Sinto uma mistura de emoções que não consigo desembaraçar.",
+    "Sinto os pés no chão emocionalmente mesmo quando tudo está agitado.",
+    "Consigo me consolar quando algo dói.",
+    "Consigo discordar de alguém sem perder o controle da minha reação.",
+    "Consigo explicar a outra pessoa do que preciso quando estou chateado."
+   ]
+  },
+  "anger": {
+   "facets": [
+    [
+     "Pavio curto",
+     "Aprenda qual é o primeiro sinal do seu corpo e se afaste quando ele aparecer."
+    ],
+    [
+     "Cabeça quente",
+     "Movimente o corpo por dez minutos para descarregar a energia."
+    ],
+    [
+     "Explosões",
+     "Escreva a mensagem, não envie e releia amanhã."
+    ],
+    [
+     "Mágoas guardadas",
+     "Diga do que você precisava naquele momento e peça isso diretamente."
+    ]
+   ],
+   "q": [
+    "Pequenos aborrecimentos me deixam com raiva rapidamente.",
+    "Continuo alterado muito depois de o momento ter passado.",
+    "Levanto a voz ou bato coisas quando sinto frustração.",
+    "Relembro injustiças antigas e sinto raiva de novo.",
+    "Sinto o calor ou a tensão subir antes de conseguir pensar.",
+    "Consigo esfriar a cabeça sem muita dificuldade.",
+    "Digo coisas que magoam e depois me arrependo.",
+    "Consigo relevar ofensas pequenas.",
+    "Sinto que as pessoas estão me provocando de propósito.",
+    "Consigo expressar raiva sem atacar ninguém."
+   ]
+  }
+ }
+}

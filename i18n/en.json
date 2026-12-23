@@ -1,0 +1,939 @@
+{
+ "ui": {
+  "appTitle": "Mind Mirror self-reflection",
+  "intensity": "Intensity",
+  "heartRate": "Heart rate",
+  "fictional": "fictional",
+  "bpm": "bpm",
+  "mindState": "Mind state",
+  "intensityOf": "{name} intensity",
+  "play": "Play simulation",
+  "pause": "Pause simulation",
+  "chooseFeeling": "Choose a feeling",
+  "checkLevel": "Check my level",
+  "myChecks": "My checks",
+  "disclaimer": "A fictional simulation for self-reflection. Not a medical diagnosis.",
+  "settings": "Settings",
+  "language": "Language",
+  "close": "Close",
+  "back": "Back",
+  "done": "Done",
+  "checkProgress": "{name} check · {n} of {total}",
+  "pastTwoWeeks": "Over the past two weeks",
+  "yourEstimate": "Your {name} estimate",
+  "shownAs": "Shown above as {pct}% on the simulator's 500% scale. A non-clinical estimate, not a diagnosis.",
+  "pattern": "Pattern: {name}",
+  "support": "Area to support: {name}",
+  "care": "A high estimate is a good reason to talk with someone you trust or a mental health professional. If you feel unsafe, contact emergency services now. In Indonesia call 119 ext. 8 (Healing119). Elsewhere see {link}.",
+  "noChecks": "No checks yet. Pick a feeling and tap “Check my level”.",
+  "delete": "Delete",
+  "deleteLabel": "Delete {name} check",
+  "savedNote": "Saved only in this browser. Older checks of Self-Esteem, Motivation and Emotional Stability show a score where higher is healthier.",
+  "stageLabel": "{name} at {pct} percent: {stage}. Caption: {caption}",
+  "unknownCaller": "unknown",
+  "todo": "TO DO: {n}",
+  "loadError": "The language could not be loaded. Check your connection and try again."
+ },
+ "quotes": [
+  "“",
+  "”"
+ ],
+ "options": [
+  "Never",
+  "Rarely",
+  "Sometimes",
+  "Often",
+  "Almost always"
+ ],
+ "levels": [
+  "Low",
+  "Mild",
+  "Moderate",
+  "High",
+  "Very High"
+ ],
+ "oldNames": {
+  "stability": "Emotional Stability",
+  "esteem": "Self-Esteem",
+  "motivation": "Motivation",
+  "fatigue": "Mental Fatigue",
+  "perfectionism": "Perfectionism",
+  "comparison": "Social Comparison"
+ },
+ "cats": {
+  "overthinking": {
+   "name": "Overthinking",
+   "stages": [
+    "Maybe busy",
+    "Don't lose her",
+    "She hates me",
+    "Total meltdown"
+   ],
+   "lines": [
+    [
+     "maybe she's just busy",
+     "delivered 4m ago"
+    ],
+    [
+     "she's probably asleep or driving",
+     "checking phone every 10s"
+    ],
+    [
+     "i don't wanna lose her",
+     "re-reading last 12 texts"
+    ],
+    [
+     "did i say something weird??",
+     "active 2m ago · no reply"
+    ],
+    [
+     "she's losing interest in me",
+     "stomach dropping fast"
+    ],
+    [
+     "she found someone better!!",
+     "HEART POUNDING OUT OF CHEST"
+    ],
+    [
+     "IT'S OVER I'M GONNA DIE ALONE",
+     "500% CRITICAL BRAIN MELTDOWN"
+    ]
+   ]
+  },
+  "obsession": {
+   "name": "Obsession",
+   "stages": [
+    "Just curious",
+    "One more look",
+    "Cannot stop",
+    "Full fixation"
+   ],
+   "lines": [
+    [
+     "she posted a new photo",
+     "seen once"
+    ],
+    [
+     "wait, who liked that?",
+     "checking again"
+    ],
+    [
+     "just one more scroll",
+     "47 minutes gone"
+    ],
+    [
+     "i need to know where she is",
+     "zoomed in on the background"
+    ],
+    [
+     "she is all i can think about",
+     "skipped dinner"
+    ],
+    [
+     "I CHECKED 212 TIMES TODAY",
+     "SLEEP? NEVER HEARD OF IT"
+    ],
+    [
+     "MY BRAIN HAS ONE TAB AND IT IS HER",
+     "500% OBSESSION LOCK"
+    ]
+   ]
+  },
+  "stress": {
+   "name": "Stress",
+   "stages": [
+    "Busy day",
+    "Under pressure",
+    "Drowning",
+    "System crash"
+   ],
+   "lines": [
+    [
+     "quick one when you're free?",
+     "1 new message"
+    ],
+    [
+     "can you take this on too?",
+     "3 deadlines"
+    ],
+    [
+     "we need it by today",
+     "lunch at your desk"
+    ],
+    [
+     "where is that report??",
+     "shoulders like stone"
+    ],
+    [
+     "everything is urgent",
+     "14 unread · all red"
+    ],
+    [
+     "I CAN'T DO IT ALL!!",
+     "JAW LOCKED, HEAD POUNDING"
+    ],
+    [
+     "EVERYTHING IS ON FIRE",
+     "500% OVERLOAD"
+    ]
+   ]
+  },
+  "anxiety": {
+   "name": "Anxiety",
+   "stages": [
+    "A bit uneasy",
+    "What if",
+    "Spiralling",
+    "Full panic"
+   ],
+   "lines": [
+    [
+     "unknown number calling",
+     "probably nothing"
+    ],
+    [
+     "why would anyone call?",
+     "palms getting warm"
+    ],
+    [
+     "what if it's bad news?",
+     "not picking up"
+    ],
+    [
+     "did i forget something big?",
+     "heart skipping"
+    ],
+    [
+     "something is definitely wrong",
+     "can't sit still"
+    ],
+    [
+     "I CAN'T BREATHE RIGHT!!",
+     "EVERY SOUND IS AN ALARM"
+    ],
+    [
+     "EVERYTHING WILL GO WRONG",
+     "500% ALARM MODE"
+    ]
+   ]
+  },
+  "jealousy": {
+   "name": "Jealousy",
+   "stages": [
+    "No big deal",
+    "Who is that?",
+    "Burning up",
+    "Green meltdown"
+   ],
+   "lines": [
+    [
+     "she's with a friend, cool",
+     "saw one story"
+    ],
+    [
+     "he seems... really friendly",
+     "watched it twice"
+    ],
+    [
+     "why is she laughing like that?",
+     "searching his name"
+    ],
+    [
+     "she never laughs like that with me",
+     "on his profile from 2021"
+    ],
+    [
+     "he is taller, isn't he",
+     "comparing everything"
+    ],
+    [
+     "THEY'RE DEFINITELY A THING!!",
+     "TYPING AND DELETING"
+    ],
+    [
+     "SHE'S MARRYING HIM I KNOW IT",
+     "500% GREEN FLAMES"
+    ]
+   ]
+  },
+  "attachment": {
+   "name": "Attachment",
+   "stages": [
+    "Missing her",
+    "Please stay",
+    "Clinging",
+    "Heart overload"
+   ],
+   "lines": [
+    [
+     "see you tomorrow :)",
+     "feeling warm"
+    ],
+    [
+     "miss you already",
+     "it has been 11 minutes"
+    ],
+    [
+     "are we still okay?",
+     "need to hear it"
+    ],
+    [
+     "please don't go yet",
+     "plans cancelled for her"
+    ],
+    [
+     "my whole day depends on you",
+     "mood follows her replies"
+    ],
+    [
+     "DON'T LEAVE ME!!",
+     "HOLDING ON WITH BOTH HANDS"
+    ],
+    [
+     "WHO AM I WITHOUT YOU",
+     "500% ATTACHMENT OVERLOAD"
+    ]
+   ]
+  },
+  "loneliness": {
+   "name": "Loneliness",
+   "stages": [
+    "Quiet evening",
+    "Left out",
+    "Invisible",
+    "All alone"
+   ],
+   "lines": [
+    [
+     "a night to myself, nice",
+     "phone is quiet"
+    ],
+    [
+     "wonder what everyone's doing",
+     "opened the group chat"
+    ],
+    [
+     "they went without me?",
+     "saw the photos"
+    ],
+    [
+     "nobody asked how i am",
+     "typed \"hey\", deleted it"
+    ],
+    [
+     "would anyone notice i'm quiet?",
+     "the room feels big"
+    ],
+    [
+     "I DON'T FIT ANYWHERE",
+     "SURROUNDED AND STILL ALONE"
+    ],
+    [
+     "IT FEELS LIKE NOBODY SEES ME",
+     "500% LONELY · TEXT ONE PERSON"
+    ]
+   ]
+  },
+  "selfdoubt": {
+   "name": "Self-Doubt",
+   "stages": [
+    "Just checking",
+    "Not sure",
+    "Not enough",
+    "Inner critic loud"
+   ],
+   "lines": [
+    [
+     "i think that went okay",
+     "one small doubt"
+    ],
+    [
+     "was my answer dumb?",
+     "replaying it"
+    ],
+    [
+     "others would do it better",
+     "hand stays down"
+    ],
+    [
+     "they're going to find out",
+     "feeling like a fraud"
+    ],
+    [
+     "why did they even pick me",
+     "compliment bounced off"
+    ],
+    [
+     "I'M NOT GOOD ENOUGH!!",
+     "THE CRITIC HAS THE MIC"
+    ],
+    [
+     "EVERY FLAW ON FULL VOLUME",
+     "500% SELF-DOUBT · NOT A FACT"
+    ]
+   ]
+  },
+  "burnout": {
+   "name": "Burnout",
+   "stages": [
+    "A bit tired",
+    "Running low",
+    "Running on empty",
+    "Burned out"
+   ],
+   "lines": [
+    [
+     "one more task then rest",
+     "battery 80%"
+    ],
+    [
+     "why is this taking so long",
+     "third coffee"
+    ],
+    [
+     "read that line five times",
+     "words not landing"
+    ],
+    [
+     "i have nothing left",
+     "weekend did not help"
+    ],
+    [
+     "i don't even care anymore",
+     "staring at the screen"
+    ],
+    [
+     "BRAIN IS NOT RESPONDING!!",
+     "BATTERY 1%"
+    ],
+    [
+     "SHUTTING DOWN NOW",
+     "500% BURNOUT"
+    ]
+   ]
+  },
+  "motivation": {
+   "name": "Motivation Loss",
+   "stages": [
+    "Slow start",
+    "Putting it off",
+    "Stuck",
+    "Fully frozen"
+   ],
+   "lines": [
+    [
+     "i'll start in a minute",
+     "list: 3 things"
+    ],
+    [
+     "after one more video",
+     "it is already noon"
+    ],
+    [
+     "what's even the point",
+     "plan abandoned"
+    ],
+    [
+     "i can't make myself move",
+     "same position, 2 hours"
+    ],
+    [
+     "nothing sounds fun",
+     "everything feels grey"
+    ],
+    [
+     "I CAN'T START ANYTHING!!",
+     "THE LIST KEEPS GROWING"
+    ],
+    [
+     "TOTAL STANDSTILL",
+     "500% STUCK · TRY 2 MINUTES"
+    ]
+   ]
+  },
+  "moodswings": {
+   "name": "Mood Swings",
+   "stages": [
+    "Mostly steady",
+    "Wobbly",
+    "Rollercoaster",
+    "Emotional storm"
+   ],
+   "lines": [
+    [
+     "today is fine actually",
+     "humming along"
+    ],
+    [
+     "ugh, that tone",
+     "mood dipped"
+    ],
+    [
+     "okay wait, now i'm happy",
+     "five minutes later"
+    ],
+    [
+     "now i wanna cry??",
+     "no idea why"
+    ],
+    [
+     "don't talk to me. don't leave.",
+     "both at once"
+    ],
+    [
+     "I FEEL EVERYTHING!!",
+     "LAUGHING AND CRYING"
+    ],
+    [
+     "WEATHER REPORT: ALL OF IT",
+     "500% MOOD STORM"
+    ]
+   ]
+  },
+  "anger": {
+   "name": "Anger",
+   "stages": [
+    "Slightly annoyed",
+    "Irritated",
+    "Fuming",
+    "Eruption"
+   ],
+   "lines": [
+    [
+     "he took the last one, fine",
+     "mild eye twitch"
+    ],
+    [
+     "did he just interrupt me?",
+     "counting to ten"
+    ],
+    [
+     "he does this every time",
+     "jaw tight"
+    ],
+    [
+     "say that again. i dare you",
+     "drafting a long reply"
+    ],
+    [
+     "i am NOT calm",
+     "face getting hot"
+    ],
+    [
+     "THAT IS IT!!",
+     "STEAM FROM BOTH EARS"
+    ],
+    [
+     "VOLCANO MODE ACTIVATED",
+     "500% STEP AWAY AND BREATHE"
+    ]
+   ]
+  }
+ },
+ "banks": {
+  "overthinking": {
+   "facets": [
+    [
+     "Replaying the past",
+     "When a replay starts, write one line: what happened, what you learned. Then deliberately move to a task that uses your hands."
+    ],
+    [
+     "Future simulation",
+     "Give each scenario a test: is there an action I can take today? If yes, take the smallest one. If no, park it until a set \"thinking time\"."
+    ],
+    [
+     "Decision looping",
+     "Set a time limit for small decisions (2 minutes) and choose \"good enough\". Keep longer deliberation for things that are hard to undo."
+    ],
+    [
+     "Mental noise at rest",
+     "Before bed, empty your head onto paper for five minutes, then try slow breathing with a longer out-breath than in-breath."
+    ]
+   ],
+   "q": [
+    "I replay conversations and think about what I should have said.",
+    "I imagine several ways an upcoming event could go badly.",
+    "I struggle to make a simple choice, like what to eat or wear.",
+    "When I lie down, my thoughts speed up instead of settling.",
+    "A small awkward moment stays on my mind for days.",
+    "I read hidden meanings into short or delayed messages.",
+    "After deciding something, I keep reopening the question.",
+    "I can give my full attention to what is in front of me.",
+    "I can let a mistake go once I have dealt with it.",
+    "I prepare for problems that are very unlikely to happen.",
+    "I ask several people for opinions before I can commit.",
+    "I notice I have been lost in thought and missed what was happening."
+   ]
+  },
+  "obsession": {
+   "facets": [
+    [
+     "Intrusive focus",
+     "Instead of pushing the thought away, name it (\"there it is again\") and return to what you were doing. Fighting it tends to feed it."
+    ],
+    [
+     "Checking and repeating",
+     "Pick one check to do once only. Notice the urge, wait two minutes, and watch it rise and fall before acting."
+    ],
+    [
+     "Narrowed life",
+     "Protect one block each day for something unrelated to the fixation, and put it in your calendar like an appointment."
+    ],
+    [
+     "Difficulty stopping",
+     "Use an external stop: a timer in another room, or plan something with another person right afterwards."
+    ]
+   ],
+   "q": [
+    "One particular thought or topic keeps coming back throughout my day.",
+    "I check the same thing (a profile, a lock, a message) again and again.",
+    "I put off meals or sleep because of something I am fixated on.",
+    "When I start looking into something, I find it very hard to stop.",
+    "Unwanted thoughts interrupt me while I am busy with other things.",
+    "I feel uneasy until things are done in a particular way or order.",
+    "Other hobbies have faded because one thing takes my attention.",
+    "I can set an interest aside easily when something else needs me.",
+    "I can choose what I think about without much struggle.",
+    "I re-read what I sent or wrote many times after it is already gone.",
+    "People close to me have mentioned how preoccupied I seem.",
+    "I tell myself \"just one more time\" and then keep going."
+   ]
+  },
+  "stress": {
+   "facets": [
+    [
+     "Overload",
+     "List everything, then mark each item do, delay, delegate or drop. Only look at the \"do\" list today."
+    ],
+    [
+     "Body tension",
+     "Three times a day, drop your shoulders, unclench your jaw and take five slow breaths. A short walk also helps discharge tension."
+    ],
+    [
+     "Irritability",
+     "Before replying when irritated, buy a pause: \"Let me get back to you in ten minutes.\""
+    ],
+    [
+     "No recovery",
+     "Schedule one small recovery ritual with a clear start and end, such as a shower, a stretch or music with your phone elsewhere."
+    ]
+   ],
+   "q": [
+    "I have more to do than I can realistically finish.",
+    "I notice tight shoulders, a clenched jaw or headaches.",
+    "Small interruptions make me snap or want to.",
+    "Even during free time, my responsibilities follow me.",
+    "I feel I am constantly catching up.",
+    "My stomach or appetite reacts when pressure builds.",
+    "I have less patience for people than I normally would.",
+    "I get breaks that leave me feeling refreshed.",
+    "The demands on me feel manageable.",
+    "I feel physically restless or unable to sit comfortably.",
+    "Minor problems feel like the last straw.",
+    "I skip rest because it feels like there is no time for it."
+   ]
+  },
+  "anxiety": {
+   "facets": [
+    [
+     "Persistent worry",
+     "Keep a 15-minute \"worry window\". Outside it, jot the worry down and tell yourself you will meet it then."
+    ],
+    [
+     "Body alarm",
+     "Try grounding: name 5 things you see, 4 you feel, 3 you hear, 2 you smell, 1 you taste."
+    ],
+    [
+     "Avoidance",
+     "Choose one mildly uncomfortable situation and approach it in a small step. Repeat until it shrinks a little."
+    ],
+    [
+     "Sense of dread",
+     "Write the feared outcome, the evidence for and against it, and what you would do if it happened."
+    ]
+   ],
+   "q": [
+    "I find it hard to stop worrying once I start.",
+    "My heart races or my breathing changes when nothing urgent is happening.",
+    "I avoid places, calls or tasks because they make me nervous.",
+    "I have a sense that something bad is about to happen.",
+    "My worry jumps from one topic to the next.",
+    "I feel on edge or easily startled.",
+    "I delay things because of how they might turn out.",
+    "I feel reasonably safe and settled during the day.",
+    "I can face uncertainty without worrying much.",
+    "I feel shaky, sweaty or tense before ordinary events.",
+    "I rely on someone or something to get through situations that worry me.",
+    "Unexpected news or an unknown number makes me expect the worst."
+   ]
+  },
+  "jealousy": {
+   "facets": [
+    [
+     "Comparing with a rival",
+     "Picture what you actually know, and separate it from what you imagine."
+    ],
+    [
+     "Checking up",
+     "Skip one look at their profile today and notice the urge fade."
+    ],
+    [
+     "Fear of being replaced",
+     "Say the fear plainly to someone you trust, without accusing anyone."
+    ],
+    [
+     "Sharp reactions",
+     "Wait twenty minutes before replying when jealousy spikes."
+    ]
+   ],
+   "q": [
+    "I compare myself with people who get close to someone I care about.",
+    "I look through social media to see who they spend time with.",
+    "I worry someone else could take my place.",
+    "I get cold or sharp when they mention certain people.",
+    "I feel threatened by qualities I think others have and I lack.",
+    "I ask questions mainly to check where they have been.",
+    "I feel secure when they enjoy time with others.",
+    "I can talk about jealous feelings calmly.",
+    "I notice who likes or comments on their posts.",
+    "I imagine them preferring someone else."
+   ]
+  },
+  "attachment": {
+   "facets": [
+    [
+     "Reassurance seeking",
+     "Before asking for reassurance, offer it to yourself first, then ask once and clearly if you still need it."
+    ],
+    [
+     "Fear of losing them",
+     "Note the story your mind tells, then list two other ordinary explanations."
+    ],
+    [
+     "Mood dependence",
+     "Plan something each week that feels good and does not involve that person."
+    ],
+    [
+     "Self put aside",
+     "Before agreeing, ask: what would I choose if I knew they would stay either way?"
+    ]
+   ],
+   "q": [
+    "I want frequent confirmation that someone close still cares.",
+    "A slower reply than usual makes me fear they are pulling away.",
+    "My mood depends on how one particular person treats me.",
+    "I change my plans so I can be available for someone.",
+    "I feel secure in my close relationships without checking.",
+    "I worry about being replaced.",
+    "I can enjoy my day when that person is busy.",
+    "I hide opinions that might create distance between us.",
+    "I test or hint to find out how much someone cares.",
+    "I find it hard to imagine coping if a certain bond changed.",
+    "I think about what they are doing when we are apart.",
+    "I keep up my own friendships and interests alongside my closest bond."
+   ]
+  },
+  "loneliness": {
+   "facets": [
+    [
+     "Feeling unseen",
+     "Share one slightly more honest answer than usual with someone you trust."
+    ],
+    [
+     "Missing closeness",
+     "Send one specific message to someone today: a memory, a thank-you or an invitation."
+    ],
+    [
+     "Outsider feeling",
+     "Join something that repeats weekly. Familiar faces turn into connection more easily than one-off events."
+    ],
+    [
+     "Withdrawal",
+     "Make the first move once this week, and treat a slow reply as ordinary rather than as rejection."
+    ]
+   ],
+   "q": [
+    "I feel that no one really knows what is going on with me.",
+    "I wish I had someone to share everyday moments with.",
+    "In a group, I feel like I am watching from outside.",
+    "I wait for others to contact me rather than reaching out.",
+    "There is someone who understands me well.",
+    "I feel an ache for company, especially at certain times of day.",
+    "I feel I belong somewhere.",
+    "I turn down invitations even when part of me wants to go.",
+    "My conversations stay on the surface.",
+    "I have people I can call when something matters.",
+    "I feel left out when I see others spending time together.",
+    "I keep problems to myself so I will not burden anyone."
+   ]
+  },
+  "esteem": {
+   "facets": [
+    [
+     "Self-worth",
+     "Write three things about yourself that are not achievements."
+    ],
+    [
+     "Inner voice",
+     "Rewrite a harsh self-comment as you would say it to a good friend."
+    ],
+    [
+     "Confidence",
+     "Keep a small \"done\" list. Review it before trying something new."
+    ],
+    [
+     "Boundaries",
+     "Practise one small no or one clear preference this week."
+    ]
+   ],
+   "q": [
+    "I feel I have value even when I am not achieving anything.",
+    "When I make a mistake, I speak to myself with patience.",
+    "I trust myself to handle new challenges.",
+    "I can say no without feeling I have done something wrong.",
+    "I feel I am not good enough.",
+    "I call myself harsh names in my head.",
+    "I hold back ideas because I assume they are not worth hearing.",
+    "I agree to things I do not want in order to be liked.",
+    "I can accept a compliment without brushing it off.",
+    "I can see my flaws without letting them define me.",
+    "I can name strengths I rely on.",
+    "I believe my needs matter as much as other people's."
+   ]
+  },
+  "fatigue": {
+   "facets": [
+    [
+     "Focus fade",
+     "Work in 25-minute blocks with one task visible and notifications off."
+    ],
+    [
+     "Low battery",
+     "Protect a consistent wake time and a wind-down hour. If tiredness persists for weeks, mention it to a health professional."
+    ],
+    [
+     "Screen and input overload",
+     "Take one daily stretch with no input: no scrolling, audio or messages."
+    ],
+    [
+     "Emotional numbness",
+     "Do something sensory and gentle, such as time outdoors, warm water or cooking."
+    ]
+   ],
+   "q": [
+    "I read the same line several times before it sinks in.",
+    "I wake up feeling like I have not rested.",
+    "Messages and notifications feel overwhelming.",
+    "I feel numb or detached from things around me.",
+    "I forget what I was about to do.",
+    "My energy runs out well before the day ends.",
+    "I scroll without taking anything in because I cannot do more.",
+    "I have little emotional energy left for people.",
+    "My thinking feels sharp and clear.",
+    "I have enough energy for what I want to do.",
+    "Making one more decision feels like too much.",
+    "I go through my routine on autopilot."
+   ]
+  },
+  "motivation": {
+   "facets": [
+    [
+     "Initiation",
+     "Shrink the first step until it takes two minutes. Starting is the goal."
+    ],
+    [
+     "Persistence",
+     "Work in short rounds with visible progress, and mark each round done."
+    ],
+    [
+     "Meaning",
+     "Finish this sentence for one task: \"This matters to me because…\""
+    ],
+    [
+     "Reward and interest",
+     "Plan one activity purely for curiosity, with no outcome required."
+    ]
+   ],
+   "q": [
+    "I can begin tasks without a long struggle.",
+    "I keep going when something becomes difficult.",
+    "What I spend my days on feels worthwhile.",
+    "I look forward to things.",
+    "I put off things until the pressure is unbearable.",
+    "I abandon plans soon after starting them.",
+    "I wonder what the point of my efforts is.",
+    "Things I used to enjoy feel flat.",
+    "I take the first step on ideas that interest me.",
+    "I finish what matters even without anyone checking.",
+    "I have goals that feel like my own.",
+    "I feel curious about learning or trying something new."
+   ]
+  },
+  "stability": {
+   "facets": [
+    [
+     "Steady mood",
+     "Track mood morning and evening for a week to see what moves it."
+    ],
+    [
+     "Recovery",
+     "Build a personal reset list of three things that reliably help, and keep it somewhere visible."
+    ],
+    [
+     "Impulse pause",
+     "Practise \"stop, breathe, name the feeling, choose\". Start with low-stakes moments."
+    ],
+    [
+     "Emotional clarity",
+     "Once a day, name your feeling with a precise word (disappointed, not just bad) and what it might need."
+    ]
+   ],
+   "q": [
+    "My mood stays fairly consistent through an ordinary day.",
+    "After an upset, I return to calm within a reasonable time.",
+    "I can pause before reacting when I feel strongly.",
+    "I can tell what I am feeling while I am feeling it.",
+    "My feelings swing sharply for reasons that seem small.",
+    "One bad moment ruins the rest of my day.",
+    "I say or do things in the heat of the moment that I later regret.",
+    "I feel a mix of emotions I cannot untangle.",
+    "I feel emotionally grounded even when things are busy.",
+    "I can comfort myself when something hurts.",
+    "I can disagree with someone without losing control of my reaction.",
+    "I can explain to someone else what I need when I am upset."
+   ]
+  },
+  "anger": {
+   "facets": [
+    [
+     "Quick trigger",
+     "Learn your first body signal and step away when it shows."
+    ],
+    [
+     "Staying heated",
+     "Move your body for ten minutes to burn off the charge."
+    ],
+    [
+     "Outbursts",
+     "Write the message, do not send it, reread it tomorrow."
+    ],
+    [
+     "Held grudges",
+     "Name what you needed in that moment and ask for it directly."
+    ]
+   ],
+   "q": [
+    "Small annoyances make me angry quickly.",
+    "I stay worked up long after the moment has passed.",
+    "I raise my voice or slam things when frustrated.",
+    "I replay old wrongs and feel angry again.",
+    "I feel heat or tension rise before I can think.",
+    "I can cool down without much trouble.",
+    "I say hurtful things that I later regret.",
+    "I can let go of minor offences.",
+    "I feel people are deliberately testing me.",
+    "I can express anger without attacking anyone."
+   ]
+  }
+ }
+}

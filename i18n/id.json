@@ -1,0 +1,939 @@
+{
+ "ui": {
+  "appTitle": "Refleksi diri Mind Mirror",
+  "intensity": "Intensitas",
+  "heartRate": "Detak jantung",
+  "fictional": "fiktif",
+  "bpm": "bpm",
+  "mindState": "Kondisi pikiran",
+  "intensityOf": "Intensitas {name}",
+  "play": "Putar simulasi",
+  "pause": "Jeda simulasi",
+  "chooseFeeling": "Pilih perasaan",
+  "checkLevel": "Cek levelku",
+  "myChecks": "Hasil cekku",
+  "disclaimer": "Simulasi fiktif untuk refleksi diri. Bukan diagnosis medis.",
+  "settings": "Pengaturan",
+  "language": "Bahasa",
+  "close": "Tutup",
+  "back": "Kembali",
+  "done": "Selesai",
+  "checkProgress": "Cek {name} · {n} dari {total}",
+  "pastTwoWeeks": "Selama dua minggu terakhir",
+  "yourEstimate": "Perkiraan {name} kamu",
+  "shownAs": "Ditampilkan di atas sebagai {pct}% pada skala 500% simulator. Ini perkiraan non-klinis, bukan diagnosis.",
+  "pattern": "Pola: {name}",
+  "support": "Area yang perlu didukung: {name}",
+  "care": "Kalau perkiraannya tinggi, itu alasan yang baik untuk ngobrol dengan orang yang kamu percaya atau tenaga kesehatan mental. Kalau kamu merasa tidak aman, segera hubungi layanan darurat. Di Indonesia, hubungi 119 ext. 8 (Healing119). Di negara lain, lihat {link}.",
+  "noChecks": "Belum ada hasil cek. Pilih perasaan lalu ketuk “Cek levelku”.",
+  "delete": "Hapus",
+  "deleteLabel": "Hapus hasil cek {name}",
+  "savedNote": "Hanya tersimpan di browser ini. Hasil cek lama untuk Harga Diri, Motivasi, dan Stabilitas Emosi menampilkan skor yang makin tinggi berarti makin sehat.",
+  "stageLabel": "{name} di {pct} persen: {stage}. Teks: {caption}",
+  "unknownCaller": "tak dikenal",
+  "todo": "TUGAS: {n}",
+  "loadError": "Bahasa tidak bisa dimuat. Periksa koneksimu lalu coba lagi."
+ },
+ "quotes": [
+  "“",
+  "”"
+ ],
+ "options": [
+  "Tidak pernah",
+  "Jarang",
+  "Kadang-kadang",
+  "Sering",
+  "Hampir selalu"
+ ],
+ "levels": [
+  "Rendah",
+  "Ringan",
+  "Sedang",
+  "Tinggi",
+  "Sangat tinggi"
+ ],
+ "oldNames": {
+  "stability": "Stabilitas Emosi",
+  "esteem": "Harga Diri",
+  "motivation": "Motivasi",
+  "fatigue": "Kelelahan Mental",
+  "perfectionism": "Perfeksionisme",
+  "comparison": "Perbandingan Sosial"
+ },
+ "cats": {
+  "overthinking": {
+   "name": "Overthinking",
+   "stages": [
+    "Mungkin lagi sibuk",
+    "Jangan sampai pergi",
+    "Dia benci aku",
+    "Ambyar total"
+   ],
+   "lines": [
+    [
+     "mungkin dia cuma lagi sibuk",
+     "terkirim 4 mnt lalu"
+    ],
+    [
+     "paling lagi tidur atau nyetir",
+     "cek HP tiap 10 detik"
+    ],
+    [
+     "aku nggak mau kehilangan dia",
+     "baca ulang 12 chat terakhir"
+    ],
+    [
+     "aku salah ngomong ya??",
+     "aktif 2 mnt lalu · belum dibalas"
+    ],
+    [
+     "dia mulai bosan sama aku",
+     "perut langsung mules"
+    ],
+    [
+     "dia nemu yang lebih baik!!",
+     "JANTUNG MAU COPOT"
+    ],
+    [
+     "TAMAT, AKU BAKAL JOMBLO SELAMANYA",
+     "500% OTAK AMBYAR PARAH"
+    ]
+   ]
+  },
+  "obsession": {
+   "name": "Obsesi",
+   "stages": [
+    "Cuma penasaran",
+    "Sekali lagi deh",
+    "Nggak bisa stop",
+    "Terpaku total"
+   ],
+   "lines": [
+    [
+     "dia upload foto baru",
+     "dilihat sekali"
+    ],
+    [
+     "bentar, siapa yang nge-like?",
+     "cek lagi"
+    ],
+    [
+     "scroll sekali lagi aja",
+     "47 menit lenyap"
+    ],
+    [
+     "aku harus tahu dia di mana",
+     "zoom latar belakangnya"
+    ],
+    [
+     "cuma dia yang ada di kepalaku",
+     "makan malam terlewat"
+    ],
+    [
+     "HARI INI AKU CEK 212 KALI",
+     "TIDUR? APA TUH"
+    ],
+    [
+     "OTAKKU CUMA BUKA SATU TAB: DIA",
+     "500% TERKUNCI OBSESI"
+    ]
+   ]
+  },
+  "stress": {
+   "name": "Stres",
+   "stages": [
+    "Hari yang sibuk",
+    "Di bawah tekanan",
+    "Kewalahan",
+    "Sistem eror"
+   ],
+   "lines": [
+    [
+     "kalau sempat, bantu bentar ya?",
+     "1 pesan baru"
+    ],
+    [
+     "bisa pegang yang ini juga?",
+     "3 deadline"
+    ],
+    [
+     "kita butuh hari ini ya",
+     "makan siang di meja kerja"
+    ],
+    [
+     "laporannya mana??",
+     "pundak kaku kayak batu"
+    ],
+    [
+     "semuanya mendesak",
+     "14 belum dibaca · merah semua"
+    ],
+    [
+     "AKU NGGAK SANGGUP SEMUANYA!!",
+     "RAHANG KAKU, KEPALA NYUT-NYUTAN"
+    ],
+    [
+     "SEMUANYA KEBAKARAN",
+     "500% KELEBIHAN BEBAN"
+    ]
+   ]
+  },
+  "anxiety": {
+   "name": "Cemas",
+   "stages": [
+    "Agak gelisah",
+    "Gimana kalau",
+    "Pikiran muter",
+    "Panik total"
+   ],
+   "lines": [
+    [
+     "nomor tak dikenal nelepon",
+     "paling bukan apa-apa"
+    ],
+    [
+     "ngapain ada yang nelepon?",
+     "telapak tangan mulai hangat"
+    ],
+    [
+     "gimana kalau kabar buruk?",
+     "nggak diangkat"
+    ],
+    [
+     "aku lupa sesuatu yang penting?",
+     "jantung deg-degan"
+    ],
+    [
+     "pasti ada yang nggak beres",
+     "nggak bisa duduk diam"
+    ],
+    [
+     "NAPASKU NGGAK KARUAN!!",
+     "SEMUA SUARA KAYAK ALARM"
+    ],
+    [
+     "SEMUANYA BAKAL KACAU",
+     "500% MODE SIAGA"
+    ]
+   ]
+  },
+  "jealousy": {
+   "name": "Cemburu",
+   "stages": [
+    "Santai aja",
+    "Siapa tuh?",
+    "Mulai panas",
+    "Cemburu meledak"
+   ],
+   "lines": [
+    [
+     "dia lagi sama temannya, oke",
+     "lihat satu story"
+    ],
+    [
+     "cowok itu... akrab banget ya",
+     "ditonton dua kali"
+    ],
+    [
+     "kok dia ketawanya gitu?",
+     "cari nama cowoknya"
+    ],
+    [
+     "sama aku nggak pernah gitu",
+     "buka profilnya sampai 2021"
+    ],
+    [
+     "dia lebih tinggi ya?",
+     "semua dibandingin"
+    ],
+    [
+     "FIX MEREKA ADA APA-APA!!",
+     "NGETIK TERUS HAPUS"
+    ],
+    [
+     "DIA BAKAL NIKAH SAMA COWOK ITU",
+     "500% API CEMBURU"
+    ]
+   ]
+  },
+  "attachment": {
+   "name": "Keterikatan",
+   "stages": [
+    "Kangen dia",
+    "Jangan pergi dulu",
+    "Nempel terus",
+    "Hati kewalahan"
+   ],
+   "lines": [
+    [
+     "sampai ketemu besok :)",
+     "hati hangat"
+    ],
+    [
+     "udah kangen aja",
+     "baru 11 menit"
+    ],
+    [
+     "kita masih baik-baik aja kan?",
+     "butuh dengar langsung"
+    ],
+    [
+     "jangan pulang dulu dong",
+     "batalin rencana demi dia"
+    ],
+    [
+     "hariku tergantung kamu",
+     "mood ikut balasannya"
+    ],
+    [
+     "JANGAN TINGGALIN AKU!!",
+     "PEGANGAN PAKAI DUA TANGAN"
+    ],
+    [
+     "AKU SIAPA TANPA KAMU",
+     "500% TERLALU LENGKET"
+    ]
+   ]
+  },
+  "loneliness": {
+   "name": "Kesepian",
+   "stages": [
+    "Malam yang tenang",
+    "Ketinggalan",
+    "Tak terlihat",
+    "Sendirian"
+   ],
+   "lines": [
+    [
+     "malam buat diri sendiri, asyik",
+     "HP sepi"
+    ],
+    [
+     "yang lain lagi ngapain ya",
+     "buka grup chat"
+    ],
+    [
+     "mereka pergi tanpa aku?",
+     "lihat fotonya"
+    ],
+    [
+     "nggak ada yang nanya kabarku",
+     "ngetik \"hai\", terus dihapus"
+    ],
+    [
+     "kalau aku diam, ada yang sadar?",
+     "ruangan terasa luas"
+    ],
+    [
+     "AKU NGGAK COCOK DI MANA PUN",
+     "RAMAI TAPI TETAP SENDIRI"
+    ],
+    [
+     "RASANYA NGGAK ADA YANG LIHAT AKU",
+     "500% SEPI · CHAT SATU ORANG"
+    ]
+   ]
+  },
+  "selfdoubt": {
+   "name": "Ragu Diri",
+   "stages": [
+    "Cek aja",
+    "Kurang yakin",
+    "Merasa kurang",
+    "Suara kritis keras"
+   ],
+   "lines": [
+    [
+     "kayaknya tadi lumayan",
+     "sedikit ragu"
+    ],
+    [
+     "jawabanku tadi bodoh ya?",
+     "diputar ulang"
+    ],
+    [
+     "orang lain pasti lebih bisa",
+     "batal angkat tangan"
+    ],
+    [
+     "nanti juga ketahuan",
+     "merasa kayak penipu"
+    ],
+    [
+     "kenapa sih aku yang dipilih",
+     "pujian mental"
+    ],
+    [
+     "AKU NGGAK CUKUP BAIK!!",
+     "SI PENGKRITIK PEGANG MIK"
+    ],
+    [
+     "SEMUA KEKURANGAN VOLUME PENUH",
+     "500% RAGU DIRI · BUKAN FAKTA"
+    ]
+   ]
+  },
+  "burnout": {
+   "name": "Burnout",
+   "stages": [
+    "Agak capek",
+    "Mulai lowbat",
+    "Tenaga habis",
+    "Burnout parah"
+   ],
+   "lines": [
+    [
+     "satu tugas lagi terus rehat",
+     "baterai 80%"
+    ],
+    [
+     "kok lama banget sih ini",
+     "kopi ketiga"
+    ],
+    [
+     "baris itu udah kubaca lima kali",
+     "nggak masuk-masuk"
+    ],
+    [
+     "aku udah nggak punya tenaga",
+     "akhir pekan nggak ngaruh"
+    ],
+    [
+     "udah nggak peduli lagi",
+     "bengong lihat layar"
+    ],
+    [
+     "OTAK TIDAK MERESPONS!!",
+     "BATERAI 1%"
+    ],
+    [
+     "MEMATIKAN SISTEM",
+     "500% BURNOUT"
+    ]
+   ]
+  },
+  "motivation": {
+   "name": "Hilang Motivasi",
+   "stages": [
+    "Lambat mulai",
+    "Nunda terus",
+    "Mentok",
+    "Beku total"
+   ],
+   "lines": [
+    [
+     "bentar lagi aku mulai",
+     "daftar: 3 hal"
+    ],
+    [
+     "habis satu video lagi",
+     "eh, udah siang"
+    ],
+    [
+     "buat apa juga sih",
+     "rencana ditinggal"
+    ],
+    [
+     "aku nggak bisa gerak",
+     "posisi sama, 2 jam"
+    ],
+    [
+     "nggak ada yang terasa seru",
+     "semua terasa hambar"
+    ],
+    [
+     "AKU NGGAK BISA MULAI APA PUN!!",
+     "DAFTARNYA MAKIN PANJANG"
+    ],
+    [
+     "MACET TOTAL",
+     "500% STUCK · COBA 2 MENIT"
+    ]
+   ]
+  },
+  "moodswings": {
+   "name": "Mood Naik Turun",
+   "stages": [
+    "Cukup stabil",
+    "Mulai goyah",
+    "Roller coaster",
+    "Badai emosi"
+   ],
+   "lines": [
+    [
+     "hari ini aman kok",
+     "sambil senandung"
+    ],
+    [
+     "ih, nadanya gitu",
+     "mood turun"
+    ],
+    [
+     "eh bentar, sekarang senang",
+     "lima menit kemudian"
+    ],
+    [
+     "kok sekarang pengin nangis??",
+     "nggak tahu kenapa"
+    ],
+    [
+     "jangan ajak ngomong. jangan pergi.",
+     "dua-duanya sekaligus"
+    ],
+    [
+     "SEMUA PERASAAN KELUAR!!",
+     "KETAWA SAMBIL NANGIS"
+    ],
+    [
+     "PRAKIRAAN CUACA: SEMUANYA ADA",
+     "500% BADAI MOOD"
+    ]
+   ]
+  },
+  "anger": {
+   "name": "Marah",
+   "stages": [
+    "Agak sebal",
+    "Jengkel",
+    "Mendidih",
+    "Meledak"
+   ],
+   "lines": [
+    [
+     "dia ambil yang terakhir, ya udah",
+     "mata kedutan dikit"
+    ],
+    [
+     "barusan dia motong omonganku?",
+     "hitung sampai sepuluh"
+    ],
+    [
+     "selalu aja dia begini",
+     "rahang tegang"
+    ],
+    [
+     "coba ngomong lagi. coba aja",
+     "ngetik balasan panjang"
+    ],
+    [
+     "aku NGGAK tenang",
+     "muka mulai panas"
+    ],
+    [
+     "UDAH CUKUP!!",
+     "ASAP KELUAR DARI KUPING"
+    ],
+    [
+     "MODE GUNUNG MELETUS AKTIF",
+     "500% MENJAUH DULU, TARIK NAPAS"
+    ]
+   ]
+  }
+ },
+ "banks": {
+  "overthinking": {
+   "facets": [
+    [
+     "Mengulang masa lalu",
+     "Saat ingatan mulai berputar, tulis satu baris: apa yang terjadi dan apa pelajarannya. Lalu sengaja beralih ke kegiatan yang memakai tangan."
+    ],
+    [
+     "Membayangkan masa depan",
+     "Uji setiap skenario: adakah yang bisa kulakukan hari ini? Kalau ada, ambil langkah terkecil. Kalau tidak, simpan untuk \"waktu berpikir\" yang sudah dijadwalkan."
+    ],
+    [
+     "Bolak-balik memutuskan",
+     "Beri batas waktu untuk keputusan kecil (2 menit) dan pilih yang \"cukup baik\". Simpan pertimbangan panjang untuk hal yang sulit dibatalkan."
+    ],
+    [
+     "Pikiran ramai saat istirahat",
+     "Sebelum tidur, tuangkan isi kepala ke kertas selama lima menit, lalu coba napas pelan dengan embusan lebih panjang daripada tarikan."
+    ]
+   ],
+   "q": [
+    "Aku memutar ulang percakapan dan memikirkan apa yang seharusnya kukatakan.",
+    "Aku membayangkan berbagai cara sebuah acara mendatang bisa berjalan buruk.",
+    "Aku kesulitan membuat pilihan sederhana, seperti mau makan atau pakai apa.",
+    "Saat berbaring, pikiranku malah makin cepat, bukan tenang.",
+    "Momen canggung yang kecil terus teringat selama berhari-hari.",
+    "Aku mencari makna tersembunyi di balik pesan yang singkat atau lama dibalas.",
+    "Setelah memutuskan sesuatu, aku terus mempertanyakannya lagi.",
+    "Aku bisa memberi perhatian penuh pada apa yang ada di depanku.",
+    "Aku bisa merelakan sebuah kesalahan setelah membereskannya.",
+    "Aku bersiap menghadapi masalah yang sangat kecil kemungkinannya terjadi.",
+    "Aku meminta pendapat beberapa orang sebelum bisa memutuskan.",
+    "Aku tersadar habis melamun dan melewatkan apa yang sedang terjadi."
+   ]
+  },
+  "obsession": {
+   "facets": [
+    [
+     "Fokus yang mengganggu",
+     "Daripada mengusir pikiran itu, sebut saja (\"nah, muncul lagi\"), lalu kembali ke kegiatanmu. Melawannya cenderung membuatnya makin kuat."
+    ],
+    [
+     "Mengecek dan mengulang",
+     "Pilih satu hal untuk dicek sekali saja. Sadari dorongannya, tunggu dua menit, dan amati dorongan itu naik lalu turun sebelum bertindak."
+    ],
+    [
+     "Hidup yang menyempit",
+     "Sisihkan satu waktu khusus setiap hari untuk hal di luar fiksasimu, dan catat di kalender seperti janji temu."
+    ],
+    [
+     "Sulit berhenti",
+     "Pakai penghenti dari luar: pasang timer di ruangan lain, atau rencanakan sesuatu dengan orang lain tepat sesudahnya."
+    ]
+   ],
+   "q": [
+    "Satu pikiran atau topik tertentu terus muncul sepanjang hari.",
+    "Aku mengecek hal yang sama (profil, kunci, pesan) berulang kali.",
+    "Aku menunda makan atau tidur karena sesuatu yang terus kupikirkan.",
+    "Saat mulai mencari tahu sesuatu, aku sangat sulit berhenti.",
+    "Pikiran yang tidak diinginkan menyela saat aku sibuk dengan hal lain.",
+    "Aku merasa tidak tenang sampai sesuatu dilakukan dengan cara atau urutan tertentu.",
+    "Hobi lain memudar karena satu hal menyita perhatianku.",
+    "Aku bisa dengan mudah mengesampingkan suatu minat saat ada hal lain yang membutuhkanku.",
+    "Aku bisa memilih apa yang kupikirkan tanpa banyak kesulitan.",
+    "Aku membaca ulang berkali-kali apa yang kukirim atau kutulis, padahal sudah terkirim.",
+    "Orang terdekat pernah bilang aku tampak sangat terpaku pada sesuatu.",
+    "Aku bilang ke diri sendiri \"sekali lagi saja\", lalu terus lanjut."
+   ]
+  },
+  "stress": {
+   "facets": [
+    [
+     "Beban berlebih",
+     "Tulis semuanya, lalu tandai tiap hal: kerjakan, tunda, limpahkan, atau coret. Hari ini cukup lihat daftar \"kerjakan\"."
+    ],
+    [
+     "Ketegangan tubuh",
+     "Tiga kali sehari, turunkan bahu, kendurkan rahang, dan tarik lima napas pelan. Jalan kaki sebentar juga membantu melepas tegang."
+    ],
+    [
+     "Mudah tersinggung",
+     "Sebelum membalas saat kesal, beri jeda: \"Aku kabari lagi sepuluh menit lagi, ya.\""
+    ],
+    [
+     "Kurang pemulihan",
+     "Jadwalkan satu ritual pemulihan kecil dengan awal dan akhir yang jelas, seperti mandi, peregangan, atau dengar musik dengan HP ditaruh di tempat lain."
+    ]
+   ],
+   "q": [
+    "Pekerjaanku lebih banyak daripada yang realistis bisa kuselesaikan.",
+    "Aku merasakan bahu tegang, rahang mengatup, atau sakit kepala.",
+    "Gangguan kecil membuatku ketus atau ingin ketus.",
+    "Bahkan di waktu luang, tanggung jawabku terus terbawa.",
+    "Aku merasa terus-menerus mengejar ketertinggalan.",
+    "Perut atau nafsu makanku terpengaruh saat tekanan menumpuk.",
+    "Kesabaranku terhadap orang lain lebih tipis daripada biasanya.",
+    "Aku sempat beristirahat sampai merasa segar kembali.",
+    "Tuntutan yang kuhadapi terasa masih bisa ditangani.",
+    "Aku merasa gelisah secara fisik atau tidak bisa duduk nyaman.",
+    "Masalah sepele terasa seperti puncak dari segalanya.",
+    "Aku melewatkan istirahat karena rasanya tidak ada waktu."
+   ]
+  },
+  "anxiety": {
+   "facets": [
+    [
+     "Khawatir terus-menerus",
+     "Sediakan \"jam khawatir\" selama 15 menit. Di luar waktu itu, catat kekhawatirannya dan bilang ke dirimu bahwa kamu akan memikirkannya nanti."
+    ],
+    [
+     "Alarm tubuh",
+     "Coba teknik grounding: sebutkan 5 hal yang kamu lihat, 4 yang kamu rasakan di tubuh, 3 yang kamu dengar, 2 yang kamu cium, 1 yang kamu kecap."
+    ],
+    [
+     "Menghindar",
+     "Pilih satu situasi yang agak tidak nyaman dan dekati dengan langkah kecil. Ulangi sampai rasanya sedikit mengecil."
+    ],
+    [
+     "Firasat buruk",
+     "Tulis hasil yang kamu takutkan, bukti yang mendukung dan yang membantahnya, serta apa yang akan kamu lakukan kalau itu terjadi."
+    ]
+   ],
+   "q": [
+    "Aku sulit berhenti khawatir begitu sudah mulai.",
+    "Jantungku berdebar atau napasku berubah padahal tidak ada hal mendesak.",
+    "Aku menghindari tempat, telepon, atau tugas karena membuatku gugup.",
+    "Aku punya firasat bahwa sesuatu yang buruk akan terjadi.",
+    "Kekhawatiranku melompat dari satu topik ke topik lain.",
+    "Aku merasa waswas atau mudah kaget.",
+    "Aku menunda sesuatu karena memikirkan bagaimana hasilnya nanti.",
+    "Aku merasa cukup aman dan tenang sepanjang hari.",
+    "Aku bisa menghadapi ketidakpastian tanpa terlalu khawatir.",
+    "Aku gemetar, berkeringat, atau tegang sebelum kejadian biasa.",
+    "Aku bergantung pada seseorang atau sesuatu untuk melewati situasi yang membuatku khawatir.",
+    "Kabar tak terduga atau nomor tak dikenal membuatku membayangkan yang terburuk."
+   ]
+  },
+  "jealousy": {
+   "facets": [
+    [
+     "Membandingkan diri dengan saingan",
+     "Gambarkan apa yang benar-benar kamu tahu, dan pisahkan dari yang cuma kamu bayangkan."
+    ],
+    [
+     "Memantau",
+     "Lewatkan satu kali melihat profilnya hari ini dan rasakan dorongannya memudar."
+    ],
+    [
+     "Takut tergantikan",
+     "Sampaikan ketakutanmu apa adanya kepada orang yang kamu percaya, tanpa menuduh siapa pun."
+    ],
+    [
+     "Reaksi tajam",
+     "Tunggu dua puluh menit sebelum membalas saat cemburu memuncak."
+    ]
+   ],
+   "q": [
+    "Aku membandingkan diriku dengan orang yang mendekati seseorang yang kusayangi.",
+    "Aku melihat-lihat media sosial untuk tahu dia menghabiskan waktu dengan siapa.",
+    "Aku khawatir ada orang lain yang bisa menggantikan posisiku.",
+    "Aku jadi dingin atau ketus saat dia menyebut orang tertentu.",
+    "Aku merasa terancam oleh kelebihan orang lain yang menurutku tidak kumiliki.",
+    "Aku bertanya terutama untuk mengecek dia habis dari mana.",
+    "Aku merasa aman saat dia menikmati waktu bersama orang lain.",
+    "Aku bisa membicarakan rasa cemburu dengan tenang.",
+    "Aku memperhatikan siapa yang menyukai atau mengomentari unggahannya.",
+    "Aku membayangkan dia lebih memilih orang lain."
+   ]
+  },
+  "attachment": {
+   "facets": [
+    [
+     "Mencari kepastian",
+     "Sebelum minta diyakinkan, yakinkan dirimu sendiri dulu, lalu tanyakan sekali dengan jelas kalau masih perlu."
+    ],
+    [
+     "Takut kehilangan",
+     "Catat cerita yang dibuat pikiranmu, lalu tulis dua penjelasan lain yang biasa saja."
+    ],
+    [
+     "Suasana hati bergantung",
+     "Rencanakan sesuatu tiap minggu yang menyenangkan dan tidak melibatkan orang itu."
+    ],
+    [
+     "Mengesampingkan diri",
+     "Sebelum mengiyakan, tanya: apa yang akan kupilih kalau aku tahu dia tetap ada apa pun jawabanku?"
+    ]
+   ],
+   "q": [
+    "Aku ingin sering diyakinkan bahwa orang terdekatku masih peduli.",
+    "Balasan yang lebih lambat dari biasanya membuatku takut dia menjauh.",
+    "Suasana hatiku bergantung pada bagaimana satu orang tertentu memperlakukanku.",
+    "Aku mengubah rencana supaya bisa selalu ada untuk seseorang.",
+    "Aku merasa aman dalam hubungan dekatku tanpa perlu mengecek.",
+    "Aku khawatir akan tergantikan.",
+    "Aku bisa menikmati hariku saat orang itu sibuk.",
+    "Aku menyembunyikan pendapat yang mungkin menciptakan jarak di antara kami.",
+    "Aku mengetes atau memberi kode untuk tahu seberapa peduli seseorang.",
+    "Aku sulit membayangkan bisa bertahan kalau suatu ikatan berubah.",
+    "Aku memikirkan apa yang dia lakukan saat kami berjauhan.",
+    "Aku tetap menjaga pertemanan dan minatku sendiri di samping hubungan terdekatku."
+   ]
+  },
+  "loneliness": {
+   "facets": [
+    [
+     "Merasa tak terlihat",
+     "Beri satu jawaban yang sedikit lebih jujur dari biasanya kepada orang yang kamu percaya."
+    ],
+    [
+     "Rindu kedekatan",
+     "Kirim satu pesan yang spesifik ke seseorang hari ini: sebuah kenangan, ucapan terima kasih, atau ajakan."
+    ],
+    [
+     "Merasa jadi orang luar",
+     "Ikuti kegiatan yang rutin tiap minggu. Wajah yang familier lebih mudah jadi teman dekat daripada acara sekali jalan."
+    ],
+    [
+     "Menarik diri",
+     "Mulai duluan sekali minggu ini, dan anggap balasan yang lambat sebagai hal biasa, bukan penolakan."
+    ]
+   ],
+   "q": [
+    "Aku merasa tidak ada yang benar-benar tahu apa yang kualami.",
+    "Aku berharap punya seseorang untuk berbagi momen sehari-hari.",
+    "Dalam kelompok, aku merasa seperti menonton dari luar.",
+    "Aku menunggu orang lain menghubungiku daripada menghubungi duluan.",
+    "Ada seseorang yang memahamiku dengan baik.",
+    "Aku sangat rindu ditemani, terutama di waktu-waktu tertentu.",
+    "Aku merasa menjadi bagian dari suatu tempat atau kelompok.",
+    "Aku menolak ajakan meskipun sebagian diriku ingin ikut.",
+    "Obrolanku hanya sebatas permukaan.",
+    "Aku punya orang yang bisa kuhubungi saat ada hal penting.",
+    "Aku merasa tersisih saat melihat orang lain menghabiskan waktu bersama.",
+    "Aku menyimpan masalah sendiri supaya tidak membebani siapa pun."
+   ]
+  },
+  "esteem": {
+   "facets": [
+    [
+     "Nilai diri",
+     "Tulis tiga hal tentang dirimu yang bukan pencapaian."
+    ],
+    [
+     "Suara batin",
+     "Tulis ulang komentar kerasmu pada diri sendiri seperti kamu mengatakannya kepada sahabat."
+    ],
+    [
+     "Percaya diri",
+     "Buat daftar kecil hal yang sudah berhasil kamu lakukan. Baca lagi sebelum mencoba hal baru."
+    ],
+    [
+     "Batasan",
+     "Latih satu penolakan kecil atau satu pilihan yang jelas minggu ini."
+    ]
+   ],
+   "q": [
+    "Aku merasa berharga bahkan saat tidak sedang mencapai apa-apa.",
+    "Saat berbuat salah, aku bicara pada diri sendiri dengan sabar.",
+    "Aku percaya diriku bisa menghadapi tantangan baru.",
+    "Aku bisa menolak tanpa merasa telah berbuat salah.",
+    "Aku merasa diriku tidak cukup baik.",
+    "Aku menyebut diriku dengan kata-kata kasar dalam hati.",
+    "Aku menahan ide karena menganggapnya tidak layak didengar.",
+    "Aku mengiyakan hal yang tidak kuinginkan supaya disukai.",
+    "Aku bisa menerima pujian tanpa menepisnya.",
+    "Aku bisa melihat kekuranganku tanpa membiarkannya mendefinisikan diriku.",
+    "Aku bisa menyebutkan kekuatan yang kuandalkan.",
+    "Aku percaya kebutuhanku sama pentingnya dengan kebutuhan orang lain."
+   ]
+  },
+  "fatigue": {
+   "facets": [
+    [
+     "Fokus memudar",
+     "Kerjakan dalam blok 25 menit, dengan satu tugas di depan mata dan notifikasi dimatikan."
+    ],
+    [
+     "Baterai lemah",
+     "Jaga jam bangun yang konsisten dan satu jam tenang sebelum tidur. Kalau lelah bertahan berminggu-minggu, bicarakan dengan tenaga kesehatan."
+    ],
+    [
+     "Kebanjiran layar dan informasi",
+     "Luangkan satu waktu setiap hari tanpa asupan apa pun: tanpa scroll, audio, atau pesan."
+    ],
+    [
+     "Mati rasa",
+     "Lakukan sesuatu yang lembut dan melibatkan indra, seperti berada di luar ruangan, berendam air hangat, atau memasak."
+    ]
+   ],
+   "q": [
+    "Aku membaca baris yang sama beberapa kali sebelum paham.",
+    "Aku bangun tidur dengan rasa belum beristirahat.",
+    "Pesan dan notifikasi terasa membuat kewalahan.",
+    "Aku merasa mati rasa atau terlepas dari hal-hal di sekitarku.",
+    "Aku lupa apa yang baru mau kulakukan.",
+    "Energiku habis jauh sebelum hari berakhir.",
+    "Aku scroll tanpa menyerap apa pun karena tidak sanggup melakukan lebih.",
+    "Energi emosionalku untuk orang lain tinggal sedikit.",
+    "Pikiranku terasa tajam dan jernih.",
+    "Aku punya cukup energi untuk hal yang ingin kulakukan.",
+    "Membuat satu keputusan lagi terasa terlalu berat.",
+    "Aku menjalani rutinitas seperti mode otomatis."
+   ]
+  },
+  "motivation": {
+   "facets": [
+    [
+     "Memulai",
+     "Perkecil langkah pertama sampai cuma butuh dua menit. Targetnya adalah mulai."
+    ],
+    [
+     "Ketekunan",
+     "Kerjakan dalam sesi pendek dengan kemajuan yang terlihat, dan tandai tiap sesi yang selesai."
+    ],
+    [
+     "Makna",
+     "Lengkapi kalimat ini untuk satu tugas: \"Ini penting buatku karena…\""
+    ],
+    [
+     "Imbalan dan minat",
+     "Rencanakan satu kegiatan murni karena penasaran, tanpa harus ada hasil."
+    ]
+   ],
+   "q": [
+    "Aku bisa memulai tugas tanpa pergulatan panjang.",
+    "Aku terus berusaha saat sesuatu menjadi sulit.",
+    "Hal yang mengisi hari-hariku terasa berharga.",
+    "Ada hal-hal yang kunantikan.",
+    "Aku menunda sesuatu sampai tekanannya tidak tertahankan.",
+    "Aku meninggalkan rencana tak lama setelah memulainya.",
+    "Aku bertanya-tanya apa gunanya semua usahaku.",
+    "Hal yang dulu kunikmati kini terasa hambar.",
+    "Aku mengambil langkah pertama untuk ide yang menarik minatku.",
+    "Aku menuntaskan hal yang penting meski tidak ada yang mengecek.",
+    "Aku punya tujuan yang benar-benar terasa milikku.",
+    "Aku penasaran untuk belajar atau mencoba hal baru."
+   ]
+  },
+  "stability": {
+   "facets": [
+    [
+     "Suasana hati stabil",
+     "Catat suasana hati pagi dan malam selama seminggu untuk melihat apa yang memengaruhinya."
+    ],
+    [
+     "Pemulihan",
+     "Buat daftar pribadi berisi tiga hal yang ampuh menenangkanmu, dan taruh di tempat yang mudah terlihat."
+    ],
+    [
+     "Jeda sebelum bereaksi",
+     "Latih \"berhenti, bernapas, namai perasaannya, pilih\". Mulai dari momen yang risikonya kecil."
+    ],
+    [
+     "Kejernihan emosi",
+     "Sekali sehari, namai perasaanmu dengan kata yang tepat (kecewa, bukan cuma nggak enak) dan apa yang mungkin dibutuhkannya."
+    ]
+   ],
+   "q": [
+    "Suasana hatiku cukup stabil sepanjang hari biasa.",
+    "Setelah kesal atau sedih, aku kembali tenang dalam waktu yang wajar.",
+    "Aku bisa memberi jeda sebelum bereaksi saat perasaanku kuat.",
+    "Aku bisa mengenali apa yang kurasakan saat sedang merasakannya.",
+    "Perasaanku berubah drastis karena hal yang tampaknya sepele.",
+    "Satu momen buruk merusak sisa hariku.",
+    "Aku mengatakan atau melakukan sesuatu saat emosi memuncak yang kemudian kusesali.",
+    "Aku merasakan campuran emosi yang sulit kuurai.",
+    "Aku merasa emosiku tetap membumi meski keadaan sedang sibuk.",
+    "Aku bisa menenangkan diri saat ada yang menyakitkan.",
+    "Aku bisa berbeda pendapat tanpa kehilangan kendali atas reaksiku.",
+    "Aku bisa menjelaskan kepada orang lain apa yang kubutuhkan saat sedang kesal."
+   ]
+  },
+  "anger": {
+   "facets": [
+    [
+     "Cepat terpancing",
+     "Kenali sinyal pertama dari tubuhmu dan menjauh dulu saat muncul."
+    ],
+    [
+     "Tetap panas",
+     "Gerakkan badan selama sepuluh menit untuk melepaskan ketegangan."
+    ],
+    [
+     "Ledakan emosi",
+     "Tulis pesannya, jangan dikirim, lalu baca lagi besok."
+    ],
+    [
+     "Dendam terpendam",
+     "Kenali apa yang kamu butuhkan saat itu dan minta secara langsung."
+    ]
+   ],
+   "q": [
+    "Gangguan kecil membuatku cepat marah.",
+    "Aku masih panas lama setelah kejadiannya berlalu.",
+    "Aku meninggikan suara atau membanting barang saat frustrasi.",
+    "Aku mengingat-ingat kesalahan lama orang dan marah lagi.",
+    "Aku merasakan panas atau tegang naik sebelum sempat berpikir.",
+    "Aku bisa mendinginkan kepala tanpa banyak kesulitan.",
+    "Aku mengucapkan hal menyakitkan yang kemudian kusesali.",
+    "Aku bisa memaafkan hal-hal kecil.",
+    "Aku merasa orang sengaja menguji kesabaranku.",
+    "Aku bisa mengungkapkan marah tanpa menyerang siapa pun."
+   ]
+  }
+ }
+}
